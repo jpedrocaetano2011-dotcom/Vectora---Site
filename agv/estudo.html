@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudo de frota · AGV E4M</title>
+<meta name="description" content="Estudo de frota da E4M: você responde um questionário pelo link, a E4M simula o turno inteiro na sua planta e entrega um relatório com a frota recomendada, os cenários e o payback, com a origem de cada número.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4M · Engineering for Motion">
+<meta property="og:title" content="Estudo de frota · quantos Atta e onde o projeto se paga">
+<meta property="og:description" content="Estudo de frota da E4M: você responde um questionário pelo link, a E4M simula o turno inteiro na sua planta e entrega um relatório com a frota recomendada, os cenários e o payback, com a origem de cada número.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://vectora-sandy.vercel.app/agv/estudo">
+<link rel="canonical" href="https://vectora-sandy.vercel.app/agv/estudo">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/v5.css?v=202612062">
+<link rel="stylesheet" href="../assets/legado.css?v=202612062">
+</head>
+<body data-pagina="estudo" class="sec-agv">
+
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo topo-solto">
+    <div class="topo-in">
+        <a class="marca" href="../index.html" aria-label="E4M, início"><img src="../assets/marca.webp" alt="E4M" width="97" height="32"></a>
+        <nav class="menu" id="menu" aria-label="Páginas">
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="../agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="../agv/atta.html"><b><img class="mp-logo" src="../assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="../agv/eciton.html"><b><img class="mp-logo" src="../assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="../agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="../agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
+            </div>
+            <a href="../index.html#engenharia">Engenharia</a>
+            <a href="../sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="../contato.html">Fale com a E4M</a>
+        </nav>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+</header>
+<div class="prod-barra">
+    <div class="prod-in">
+        <a class="prod-nome" href="../agv/index.html"><b>AGV</b><span>E4M</span></a>
+        <nav class="prod-nav" aria-label="AGV"><a href="../agv/index.html">Visão geral</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html" aria-current="page">Estudo de frota</a></nav>
+        <a class="bt bt-azul prod-cta" href="../contato.html?interesse=atta">Pedir simulação</a>
+    </div>
+</div>
+<main>
+<section class="pg-hero esc">
+    <div class="faixa pg-hero-in">
+        <div>
+            <span class="pg-cap">AGV · estudo de frota</span>
+            <h1 class="titulo-xl">Quantos? Quando <em>se paga?</em></h1>
+            <p class="lead">Você responde um questionário pelo link e marca os pontos na planta. A E4M simula o turno inteiro na sua fábrica, testa os cenários que mudam o resultado e entrega um relatório para a diretoria, com a origem de cada número.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta&amp;origem=estudo">Quero o estudo completo</a>
+                <a class="bt bt-linha" href="../assets/estudo-de-frota-exemplo.pdf" target="_blank" rel="noopener">Relatório de exemplo (PDF)</a>
+            </div>
+        </div>
+        <div class="legado"><figure class="estudo-anim" id="estudoAnim" data-etapa="0" aria-label="Do questionário ao relatório: você responde, a planta de estudo sai sozinha, a simulação roda o turno e o relatório mostra a frota e o payback">
+                <div class="janela-barra"><i></i><i></i><i></i><span>Estudo de frota · autopeças de exemplo</span><b class="painel-hora" id="eaStatus">questionário</b></div>
+                <div class="ea-palco">
+                    <div class="ea-etapa" data-e="0" aria-hidden="false">
+                        <ul class="ea-form">
+                            <li><span>Turnos por dia</span><b>3</b></li>
+                            <li><span>Pontos na planta</span><b>9</b></li>
+                            <li><span>Supermercado → Linhas 1, 2, 3</span><b>milk run, a cada 20 min</b></li>
+                            <li><span>Almoxarifado → Linha 1</span><b>troca de carrinho, 2 por hora</b></li>
+                            <li><span>Pessoas no transporte</span><b>4 a 5 por turno</b></li>
+                            <li><span>Custo de uma pessoa</span><b class="nao-sei">não sei → Novo CAGED + encargos</b></li>
+                        </ul>
+                    </div>
+                    <div class="ea-etapa ea-planta-caixa" data-e="1" aria-hidden="true">
+                        <svg class="ea-planta" viewBox="0 0 320 180" aria-hidden="true">
+                            <rect class="ea-anel" x="40" y="40" width="240" height="100" rx="10"/>
+                            <g class="ea-ramais"><path d="M40 90H20"/><path d="M90 40V22"/><path d="M160 40V22"/><path d="M230 40V22"/><path d="M90 140v18"/><path d="M160 140v18"/><path d="M230 140v18"/><path d="M280 90h20"/></g>
+                            <g class="ea-pontos"><circle cx="20" cy="90" r="5"/><circle cx="90" cy="20" r="5"/><circle cx="160" cy="20" r="5"/><circle cx="230" cy="20" r="5"/><circle cx="90" cy="160" r="5"/><circle cx="160" cy="160" r="5"/><circle cx="230" cy="160" r="5"/><circle cx="300" cy="90" r="5"/><rect x="34" y="128" width="9" height="9" rx="2" class="ea-berco"/></g>
+                            <g class="ea-rotulos"><text x="20" y="108">Super</text><text x="160" y="12">Linhas 1–3</text><text x="160" y="176">Linhas 4–6</text><text x="296" y="108">Exp.</text></g>
+                        </svg>
+                        <p class="ea-legenda">Dos pontos e dos fluxos sai a planta de estudo: o corredor, os ramais e os berços.</p>
+                    </div>
+                    <div class="ea-etapa ea-planta-caixa" data-e="2" aria-hidden="true">
+                        <svg class="ea-planta" viewBox="0 0 320 180" aria-hidden="true">
+                            <rect class="ea-anel fixo" x="40" y="40" width="240" height="100" rx="10"/>
+                            <g class="ea-ramais fixo"><path d="M40 90H20"/><path d="M90 40V22"/><path d="M160 40V22"/><path d="M230 40V22"/><path d="M90 140v18"/><path d="M160 140v18"/><path d="M230 140v18"/><path d="M280 90h20"/></g>
+                            <g id="eaAttas"></g>
+                            <rect x="140" y="30" width="40" height="20" rx="4" class="ea-zona"/>
+                        </svg>
+                        <div class="ea-contadores"><span>turno <b id="eaHora">06:00</b></span><span>dia <b id="eaDia">1</b> de 8</span><span>no prazo <b id="eaPrazo">--</b></span></div>
+                    </div>
+                    <div class="ea-etapa" data-e="3" aria-hidden="true">
+                        <div class="ea-rel">
+                            <div class="ea-rel-topo"><span>Frota recomendada</span><b>2 Atta T + 2 Atta E</b><small>418 entregas por dia · 99% a 100% no prazo</small></div>
+                            <div class="ea-rel-pb"><span>Payback provável</span><b>22 meses</b><small>otimista: 12 meses · se desligar em vez de realocar: 14</small></div>
+                            <div class="ea-rel-curva" aria-hidden="true"><i style="--h:18%"></i><i style="--h:32%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:84%"></i><i style="--h:100%"></i><span>caixa acumulado em 5 anos</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="capitulos ea-passos" id="eaPassos" role="group" aria-label="Etapas do estudo">
+                    <button type="button" data-e="0"><span>1 · Você responde</span><i></i></button>
+                    <button type="button" data-e="1"><span>2 · A planta sai</span><i></i></button>
+                    <button type="button" data-e="2"><span>3 · Simula o turno</span><i></i></button>
+                    <button type="button" data-e="3"><span>4 · O relatório</span><i></i></button>
+                </div>
+                <figcaption>Exemplo: a autopeças de exemplo do Eciton, empresa e números fictícios.</figcaption>
+            </figure></div>
+    </div>
+</section>
+
+<section class="bloco cla" id="como-chegamos">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Como chegamos lá</span>
+            <h2 class="titulo-l">Perguntas certas, a sua planta e o turno <em>inteiro.</em></h2>
+        </div>
+        <div class="itens">
+            <div><span class="k">o que você responde</span><h3>A operação, como ela é</h3><p>Uns 20 minutos, pelo link, sem conta: a planta (DXF ou imagem) e os pontos nela; o que vai de onde para onde e como chega hoje; turnos, pessoas, custos e paradas de linha. Não sabe um número? “Não sei”: o estudo usa uma referência e avisa.</p></div>
+            <div><span class="k">o que a simulação faz</span><h3>O turno inteiro, vários dias</h3><p>Cada viagem pela rota, os cruzamentos um por vez, o pico da troca de turno e da volta do almoço, o pré-abastecimento antes do turno, os cenários da planta e a demanda dos próximos 3 anos.</p></div>
+            <div><span class="k">o que o relatório traz</span><h3>A frota e onde ela se paga</h3><p>A menor frota que entrega no prazo, com folga; a fase 1 que volta primeiro; o payback provável em destaque, com o mínimo e o otimista ao lado; e a origem de cada número.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="relatorio">
+    <div class="faixa"><div class="legado">
+        <div class="caixa agv-intro">
+            <div>
+                <span class="olho">Prévia do relatório</span>
+                <h2 style="margin-top:14px">Um documento para decidir, não um número solto.</h2>
+                <p class="texto" style="margin-top:16px">Começa pela sua operação hoje: quanto custa mover material, quantos km as pessoas andam e quanto a linha para. Depois a frota, quantas pessoas cada Atta assume, os cenários da planta, onde o projeto se paga e o dinheiro, comprando ou pagando por mês.</p>
+                <ul class="lista-ok">
+                    <li>Cada número com a origem: dado do cliente, simulação, estimado, referência pública ou premissa de mercado</li>
+                    <li>O payback provável em destaque; o conservador como piso e o otimista ao lado</li>
+                    <li>As pessoas liberadas como você decidir: desligar, realocar ou evitar contratação</li>
+                    <li>A confiança de cada parte e o que medir para deixar o estudo mais preciso</li>
+                </ul>
+                <a class="botao cheio" href="../assets/estudo-de-frota-exemplo.pdf" target="_blank" rel="noopener" style="margin-top:26px">Abrir o relatório de exemplo (PDF)</a>
+            </div>
+            <div class="rel-paginas" aria-label="Páginas do relatório de exemplo">
+                <a href="../assets/estudo-de-frota-exemplo.pdf" target="_blank" rel="noopener" class="rel-pag p1"><img src="../assets/estudo24-pag1.webp" alt="Página 1: a operação hoje, o resumo e a frota recomendada" width="620" height="876" loading="lazy"></a>
+                <a href="../assets/estudo-de-frota-exemplo.pdf" target="_blank" rel="noopener" class="rel-pag p2"><img src="../assets/estudo24-pag2.webp" alt="Página: Atta × pessoa, quantas pessoas cada Atta assume" width="620" height="876" loading="lazy"></a>
+                <a href="../assets/estudo-de-frota-exemplo.pdf" target="_blank" rel="noopener" class="rel-pag p3"><img src="../assets/estudo24-pag3.webp" alt="Página: o dinheiro, os cenários da planta e onde o projeto se paga" width="620" height="876" loading="lazy"></a>
+            </div>
+        </div>
+    </div></div>
+</section>
+
+<section class="bloco cla" id="como">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Como funciona</span>
+            <h2 class="titulo-l">Do questionário ao relatório, sem nada <em>instalado.</em></h2>
+        </div>
+        <ol class="estudo-passos">
+            <li><b>Você responde pelo link</b><span>No seu tempo, salvo sozinho. O que não souber, “não sei”.</span></li>
+            <li><b>A planta de estudo sai sozinha</b><span>O corredor, os ramais e os berços, a partir dos seus pontos. A E4M revisa no editor do Eciton.</span></li>
+            <li><b>Simula a frota e os cenários</b><span>A menor frota que cumpre o prazo, as ações, os cenários da planta e os 3 anos.</span></li>
+            <li><b>Faz a conta do dinheiro</b><span>Investimento, custo por mês e o que a frota economiza, em três cenários.</span></li>
+            <li><b>O relatório pelo link</b><span>No navegador e em PDF, para a diretoria. Fechou: a sua empresa começa no Eciton com a planta do estudo.</span></li>
+        </ol>
+    </div>
+</section>
+
+<section class="bloco esc bloco-2" id="perguntas">
+    <div class="faixa faq">
+        <div>
+            <span class="pg-cap">Perguntas</span>
+            <h2 class="titulo-l">O que perguntam sobre o <em>estudo.</em></h2>
+        </div>
+        <div class="legado"><div class="perguntas">
+                <details><summary>Preciso já ter o Eciton?</summary><p>Não. O estudo é feito pela E4M antes da compra: você responde o questionário pelo link e recebe o relatório também por link, com prazo de validade. Fechou o negócio, a sua empresa começa no Eciton já com a planta, as missões e os postos do estudo.</p></details>
+                <details><summary>O que vocês precisam de mim?</summary><p>Uns 20 minutos no questionário: o DXF da planta (o DWG do AutoCAD se salva como DXF em um clique) ou uma imagem com a largura do galpão, os pontos marcados nela, o que vai de onde para onde e como (quando a linha pede, troca de carrinho ou milk run), os turnos e o que você souber de custo. Para mais precisão, três a cinco dias de diário de viagens no celular ou a planilha de movimentações do seu sistema.</p></details>
+                <details><summary>E se eu não souber um número?</summary><p>Marque "não sei" ou dê uma faixa. O estudo preenche nesta ordem: a conta a partir de outra resposta, a referência pública (o custo de uma pessoa, por exemplo, vem do salário médio de admissão do Novo CAGED com os encargos) e, por último, uma premissa de mercado. Cada número sai no relatório com a origem.</p></details>
+                <details><summary>Como vocês chegam no dinheiro?</summary><p>Investimento (os Atta, a implantação), custo por mês (a assinatura do Eciton, a manutenção, a energia) e o que a frota economiza: as pessoas que saem do transporte (quem faz só isso sai inteiro), as empilhadeiras e rebocadores, as horas extras e, no cenário provável, as perdas que você informou, com a melhoria mínima. O payback provável fica em destaque; o conservador mostra o mínimo, só com os ganhos confirmados.</p></details>
+                <details><summary>E se o projeto inteiro não se pagar rápido?</summary><p>O relatório mostra onde ele se paga: os fluxos em ordem de valor e a frota de cada parte. Muitas vezes, começar por uma fase 1 menor volta bem antes, e o resto entra depois. Os cenários da planta mostram também o que muda com menos modelos de Atta ou um milk run.</p></details>
+                <details><summary>O resultado é exato?</summary><p>É uma simulação rápida e honesta sobre os seus limites. A bateria entra por uma conta à parte (energia, recargas e carregadores); falhas e pessoas no caminho não entram. Por isso a meta deixa folga e o resultado vem em faixa, do dia ruim ao dia bom. A frota escolhida é conferida no Atta virtual, com o programa real, antes do piloto.</p></details>
+                <details><summary>A Mira escreve o relatório?</summary><p>Com a Mira Pro, a assistente do Eciton completa os fluxos que faltam no questionário (marcados como estimados) e escreve a análise para a diretoria: por que o payback deu o que deu, qual cenário vale mais e o que confirmar na visita. Só com os números do estudo: a Mira explica, não inventa número.</p></details>
+            </div></div>
+    </div>
+</section>
+
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Comece pelo <em>estudo.</em></h2>
+            <p class="lead">Uns 20 minutos de questionário e o relatório chega pelo link, para decidir com números da sua operação.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta&amp;origem=estudo">Quero o estudo completo</a>
+                <a class="bt bt-linha" href="../agv/atta.html#cenario">Fazer a conta rápida</a>
+            </div>
+        </div>
+        <p class="equipe">Fechou o negócio, a sua empresa começa no Eciton já com a planta, as missões e os postos do estudo. <a href="../agv/eciton.html">Conhecer o Eciton</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="../assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="../agv/index.html">AGV</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="../index.html#engenharia">Engenharia</a><a href="../sobre.html">Sobre</a><a href="../contato.html">Contato</a><a href="../privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
+    </div>
+</footer>
+
+<script src="../assets/v5.js?v=202612062"></script>
+<script src="../assets/site.js?v=202612062" defer></script>
+<script src="../assets/estudo.js?v=202612062" defer></script>
+</body>
+</html>

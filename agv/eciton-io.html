@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eciton I/O · AGV E4M</title>
+<meta name="description" content="Eciton I/O, o módulo que liga a frota do AGV da E4M ao prédio: abre a porta automática quando o Atta chega, comanda o semáforo do cruzamento com a empilhadeira e para a frota com o alarme de incêndio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4M · Engineering for Motion">
+<meta property="og:title" content="Eciton I/O · o Atta conversa com a fábrica">
+<meta property="og:description" content="Eciton I/O, o módulo que liga a frota do AGV da E4M ao prédio: abre a porta automática quando o Atta chega, comanda o semáforo do cruzamento com a empilhadeira e para a frota com o alarme de incêndio.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://vectora-sandy.vercel.app/agv/eciton-io">
+<link rel="canonical" href="https://vectora-sandy.vercel.app/agv/eciton-io">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/v5.css?v=202612062">
+<link rel="stylesheet" href="../assets/legado.css?v=202612062">
+</head>
+<body data-pagina="io" class="sec-agv">
+
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo topo-solto">
+    <div class="topo-in">
+        <a class="marca" href="../index.html" aria-label="E4M, início"><img src="../assets/marca.webp" alt="E4M" width="97" height="32"></a>
+        <nav class="menu" id="menu" aria-label="Páginas">
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="../agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="../agv/atta.html"><b><img class="mp-logo" src="../assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="../agv/eciton.html"><b><img class="mp-logo" src="../assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="../agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="../agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
+            </div>
+            <a href="../index.html#engenharia">Engenharia</a>
+            <a href="../sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="../contato.html">Fale com a E4M</a>
+        </nav>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+</header>
+<div class="prod-barra">
+    <div class="prod-in">
+        <a class="prod-nome" href="../agv/index.html"><b>AGV</b><span>E4M</span></a>
+        <nav class="prod-nav" aria-label="AGV"><a href="../agv/index.html">Visão geral</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html" aria-current="page">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <a class="bt bt-azul prod-cta" href="../contato.html?interesse=atta">Pedir simulação</a>
+    </div>
+</div>
+<main>
+<section class="pg-hero esc">
+    <div class="faixa pg-hero-in">
+        <div>
+            <span class="pg-cap">AGV · Eciton I/O</span>
+            <h1 class="titulo-xl">Porta. Semáforo. <em>Alarme.</em></h1>
+            <p class="lead">O Eciton I/O é um módulo pequeno que liga a frota ao que já existe no prédio. Abre a porta automática quando o Atta chega, acende o semáforo do cruzamento com a empilhadeira e, com o alarme de incêndio, faz a frota inteira sair do caminho.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=eciton&amp;origem=eciton-io">Falar sobre a minha planta</a>
+                <a class="bt bt-linha" href="#o-que-liga">O que ele liga</a>
+            </div>
+        </div>
+        <div class="legado"><div class="io-hero">
+                <div class="planta-tela io-tela">
+                    <div class="planta-chip" id="ioChip">porta 1 · fechada</div>
+                    <svg id="ioSvg" viewBox="0 0 600 340" role="img" aria-label="Um Atta, visto por trás, chega na porta automática; o módulo Eciton I/O recebe o pedido, a porta abre, o sensor confirma e o Atta passa"></svg>
+                </div>
+                <ol class="passos-ec io-passos" id="ioPassos">
+                    <li><b>O Atta pede</b><span>a porta, como pede um cruzamento</span></li>
+                    <li><b>O I/O abre</b><span>liga o contato que abre a porta</span></li>
+                    <li><b>O sensor confirma</b><span>só com a porta aberta de verdade</span></li>
+                    <li><b>O Atta passa</b><span>e a porta fecha sozinha</span></li>
+                </ol>
+            </div></div>
+    </div>
+</section>
+
+<section class="bloco cla" id="o-que-liga">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">O que ele liga</span>
+            <h2 class="titulo-l">O que já está no prédio entra na <em>frota.</em></h2>
+            <p class="lead-esc">Cada módulo fala com os Atta pela mesma rede e pelo mesmo canal criptografado. Um módulo atende uma porta, um cruzamento ou o alarme, e todos são configurados no Eciton, na tela Dispositivos.</p>
+        </div>
+        <div class="itens" style="--col:4">
+            <div><span class="k">portas automáticas</span><h3><a href="#portas">As que você já tem</a></h3><p>Deslizantes, rápidas de lona, de enrolar. O I/O liga na entrada de comando da porta e lê se ela abriu.</p><span class="selo ok">Disponível</span></div>
+            <div><span class="k">semáforo e cruzamento</span><h3><a href="#cruzamento">Vermelho para a empilhadeira</a></h3><p>Enquanto um Atta cruza. Um botão segura os Atta quando a empilhadeira precisa passar.</p><span class="selo ok">Disponível</span></div>
+            <div><span class="k">alarme de incêndio</span><h3><a href="#incendio">A frota sai do caminho</a></h3><p>Ligado à central de incêndio, faz a frota parar de entrar em portas e cruzamentos, e as portas fecham.</p><span class="selo ok">Disponível</span></div>
+            <div><span class="k">elevadores</span><h3><a href="#elevadores">De andar em andar</a></h3><p>O Atta chama o elevador, entra, vai ao andar certo e sai sozinho. Integração com o fabricante.</p><span class="selo dev">Em projeto</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="portas">
+    <div class="faixa"><div class="legado">
+        <div class="caixa agv-intro">
+            <div>
+                <span class="olho">Portas automáticas</span>
+                <h2 style="margin-top:14px">Funciona com a porta que você já tem.</h2>
+                <p class="texto" style="margin-top:16px">Quase toda porta automática tem uma entrada para o botão ou o radar que a abre. O Eciton I/O liga nela, como se fosse mais um botão, e num sensor de porta aberta. Não é preciso trocar a porta nem mexer no comando dela.</p>
+                <ul class="lista-ok">
+                    <li><b>Na dúvida, ninguém passa.</b> Enquanto a porta está fechada, o módulo segura a passagem como se houvesse outro veículo dentro. Sem energia ou sem rede, ela continua segura.</li>
+                    <li><b>Só passa com a porta aberta de verdade.</b> O caminho só é liberado quando o sensor confirma. Se a porta não abrir a tempo, o Atta espera e o Eciton avisa.</li>
+                    <li><b>A segurança das pessoas continua com a porta.</b> Os sensores e o fechamento da própria porta seguem valendo como antes.</li>
+                    <li><b>Fecha sozinha.</b> Alguns segundos depois que o último Atta passou, a porta fecha.</li>
+                </ul>
+            </div>
+            <figure class="io-ligacao" aria-label="Como o Eciton I/O liga na porta">
+                <svg viewBox="0 0 460 300" role="img" aria-label="O Atta pede pela rede; o módulo Eciton I/O liga a saída na entrada de comando da porta e lê o sensor de porta aberta">
+                    <g font-family="JetBrains Mono, monospace" font-size="10">
+                        <rect x="18" y="118" width="92" height="64" rx="10" fill="#0B0F15" stroke="#2A3646"/>
+                        <rect x="34" y="132" width="60" height="22" rx="3" fill="#FF8A3D"/>
+                        <rect x="26" y="170" width="76" height="5" rx="2" fill="#2BD46A"/>
+                        <text x="64" y="198" text-anchor="middle" fill="#8E9BAE">Atta</text>
+                        <rect x="180" y="104" width="106" height="92" rx="10" fill="#0F1621" stroke="#63AEFF"/>
+                        <text x="233" y="128" text-anchor="middle" fill="#E9EEF5" font-weight="700">Eciton I/O</text>
+                        <text x="233" y="146" text-anchor="middle" fill="#8E9BAE">saída</text>
+                        <text x="233" y="162" text-anchor="middle" fill="#8E9BAE">e entrada</text>
+                        <circle cx="270" cy="182" r="4" fill="#2BD46A"><animate attributeName="fill" values="#FF4D5E;#FF8A3D;#2BD46A;#2BD46A;#FF4D5E" keyTimes="0;.25;.5;.85;1" dur="6s" repeatCount="indefinite"/></circle>
+                        <path d="M110 140 C 140 120, 150 120, 180 130" fill="none" stroke="#2CE0FF" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="stroke-dashoffset" values="0;-36" dur="1.2s" repeatCount="indefinite"/></path>
+                        <text x="146" y="110" text-anchor="middle" fill="#2CE0FF">Wi-Fi · MQTT</text>
+                        <text x="146" y="122" text-anchor="middle" fill="#8E9BAE">"quero a porta"</text>
+                        <rect x="350" y="40" width="92" height="220" rx="6" fill="none" stroke="#2A3646" stroke-width="2"/>
+                        <rect x="356" y="46" width="38" height="208" fill="rgba(99,174,255,.14)" stroke="#63AEFF"><animate attributeName="width" values="38;10;10;38" keyTimes="0;.35;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+                        <rect x="398" y="46" width="38" height="208" fill="rgba(99,174,255,.14)" stroke="#63AEFF"><animate attributeName="x" values="398;426;426;398" keyTimes="0;.35;.8;1" dur="6s" repeatCount="indefinite"/><animate attributeName="width" values="38;10;10;38" keyTimes="0;.35;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+                        <text x="396" y="30" text-anchor="middle" fill="#8E9BAE">porta existente</text>
+                        <path d="M286 130 H 330 V 80 H 350" fill="none" stroke="#FF8A3D" stroke-width="2"/>
+                        <text x="342" y="72" text-anchor="end" fill="#FF8A3D">saída → "abrir"</text>
+                        <path d="M350 220 H 330 V 172 H 286" fill="none" stroke="#2BD46A" stroke-width="2"/>
+                        <text x="342" y="238" text-anchor="end" fill="#2BD46A">sensor "aberta"</text>
+                        <text x="233" y="214" text-anchor="middle" fill="#8E9BAE">ao lado da porta</text>
+                    </g>
+                </svg>
+                <figcaption>Uma saída na entrada de comando da porta (a mesma do botão ou do radar) e uma entrada no sensor de porta aberta. Um sensor de porta fechada é opcional.</figcaption>
+            </figure>
+        </div>
+    </div></div>
+</section>
+
+<section class="ant esc bloco-2" id="cruzamento">
+    <div class="faixa"><div class="legado">
+        <div class="caixa agv-intro">
+            <figure class="io-ligacao" aria-label="Cruzamento entre a rota dos Atta e o corredor das empilhadeiras">
+                <svg viewBox="0 0 460 300" role="img" aria-label="Enquanto um Atta cruza, o semáforo fica vermelho para a empilhadeira; depois o Atta espera e a empilhadeira passa">
+                    <defs><path id="rotaAttaX" d="M20 170 H 440"/><path id="rotaEmpX" d="M230 300 V 0"/></defs>
+                    <rect x="0" y="0" width="460" height="300" fill="#0A0F17"/>
+                    <path d="M20 170 H440" stroke="#1E7BFF" stroke-width="4" opacity=".85"/>
+                    <rect x="190" y="0" width="80" height="300" fill="rgba(255,138,61,.06)" stroke="rgba(255,138,61,.35)" stroke-dasharray="6 5"/>
+                    <rect x="190" y="140" width="80" height="60" rx="6" fill="rgba(30,123,255,.12)" stroke="#63AEFF" stroke-dasharray="4 3"/>
+                    <g>
+                        <animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.45;1" calcMode="linear"><mpath href="#rotaAttaX"/></animateMotion>
+                        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.45;0.46;1" dur="8s" repeatCount="indefinite"/>
+                        <rect x="-20" y="-14" width="40" height="28" rx="6" fill="#0B0F15" stroke="#2BD46A" stroke-width="2"/>
+                        <rect x="-10" y="-7" width="20" height="14" rx="2" fill="#FF8A3D"/>
+                    </g>
+                    <g opacity="0">
+                        <animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;0.33;0.33" keyTimes="0;0.5;0.6;1" calcMode="linear"><mpath href="#rotaAttaX"/></animateMotion>
+                        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.51;1" dur="8s" repeatCount="indefinite"/>
+                        <rect x="-20" y="-14" width="40" height="28" rx="6" fill="#0B0F15" stroke="#2BD46A" stroke-width="2"/>
+                        <rect x="-10" y="-7" width="20" height="14" rx="2" fill="#FF8A3D"/>
+                        <text x="0" y="-22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#2BD46A">espera</text>
+                    </g>
+                    <g>
+                        <animateTransform attributeName="transform" type="translate" values="230 340; 230 340; 230 -50" keyTimes="0;0.55;1" dur="8s" repeatCount="indefinite"/>
+                        <rect x="-16" y="-24" width="32" height="44" rx="4" fill="#3B2A12" stroke="#FF8A3D" stroke-width="2"/>
+                        <path d="M-10 -24 V -40 M10 -24 V -40" stroke="#FF8A3D" stroke-width="3"/>
+                    </g>
+                    <g transform="translate(300 60)">
+                        <rect x="-12" y="-30" width="24" height="56" rx="6" fill="#0B0F15" stroke="#2A3646"/>
+                        <circle cx="0" cy="-14" r="7" fill="#FF4D5E"><animate attributeName="opacity" values="1;1;.15;.15;1" keyTimes="0;.5;.52;.98;1" dur="8s" repeatCount="indefinite"/></circle>
+                        <circle cx="0" cy="10" r="7" fill="#2BD46A"><animate attributeName="opacity" values=".15;.15;1;1;.15" keyTimes="0;.5;.52;.98;1" dur="8s" repeatCount="indefinite"/></circle>
+                        <text x="20" y="-10" font-family="JetBrains Mono, monospace" font-size="10" fill="#8E9BAE">semáforo da</text>
+                        <text x="20" y="4" font-family="JetBrains Mono, monospace" font-size="10" fill="#8E9BAE">empilhadeira</text>
+                    </g>
+                    <text x="24" y="196" font-family="JetBrains Mono, monospace" font-size="10" fill="#63AEFF">rota dos Atta</text>
+                    <text x="236" y="290" font-family="JetBrains Mono, monospace" font-size="10" fill="#FF8A3D">corredor das empilhadeiras</text>
+                </svg>
+            </figure>
+            <div>
+                <span class="olho">Semáforo no cruzamento</span>
+                <h2 style="margin-top:14px">Atta e empilhadeira no mesmo cruzamento, sem conversa no grito.</h2>
+                <p class="texto" style="margin-top:16px">Onde a rota dos Atta cruza o corredor das empilhadeiras, o Eciton I/O comanda um semáforo. Enquanto um Atta passa, o vermelho fica para a empilhadeira. Quando o operador da empilhadeira precisa cruzar, aperta um botão: os Atta esperam antes do cruzamento e o verde é dele.</p>
+                <ul class="lista-ok">
+                    <li>O semáforo segue o tráfego da frota, não um tempo fixo</li>
+                    <li>O mesmo vale para a faixa de pedestre: botão para atravessar, sinal para quem vem</li>
+                    <li>Tudo registrado no histórico do Eciton</li>
+                </ul>
+            </div>
+        </div>
+    </div></div>
+</section>
+
+<section class="bloco cla" id="incendio">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Alarme de incêndio</span>
+            <h2 class="titulo-l">Tocou o alarme, a frota sai do caminho da <em>evacuação.</em></h2>
+            <p class="lead-esc">Com o alarme, nenhum Atta parte, entra em cruzamento, porta ou corredor de mão dupla, nem começa etapa nova; quem já estava passando termina de sair. As portas comandadas pela frota fecham, e uma faixa vermelha aparece em todas as telas do Eciton.</p>
+        </div>
+        <div class="itens" style="--col:4">
+            <div><h3>Fio rompido também é alarme</h3><p>A entrada usa contato normalmente fechado: se o fio da central for cortado, a frota age como se o alarme tocasse.</p></div>
+            <div><h3>Os veículos cumprem sozinhos</h3><p>Cada Atta recebe o alarme e obedece mesmo sem o site aberto.</p></div>
+            <div><h3>A porta corta-fogo é da central</h3><p>Ela continua comandada pela central de incêndio, como manda o projeto do prédio. Quando o alarme normaliza, a frota volta sozinha.</p></div>
+            <div><h3>Testado na simulação</h3><p>O alarme, as portas e o semáforo rodam no Atta virtual, junto com a frota, antes de instalar.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="elevadores">
+    <div class="faixa"><div class="legado">
+        <div class="caixa agv-intro">
+            <div>
+                <span class="olho">Elevadores · em projeto</span>
+                <h2 style="margin-top:14px">De andar em andar, sem ninguém apertar o botão.</h2>
+                <p class="texto" style="margin-top:16px">Em hospital e hotel, o transporte mais cansativo não é no corredor: é entre andares. Levar medicamentos da farmácia aos postos de enfermagem, roupa limpa e suja, refeições, amostras de laboratório, enxoval e room service. Com o elevador integrado, o Atta chama o elevador, espera a porta abrir, entra, vai ao andar certo e sai sozinho.</p>
+                <div class="io-usos">
+                    <div><b>Hospitais</b><span>farmácia → enfermarias · cozinha → quartos · rouparia · laboratório</span></div>
+                    <div><b>Hotéis</b><span>enxoval e lavanderia · room service · bagagem · reposição de frigobar</span></div>
+                    <div><b>Fábricas em vários pisos</b><span>almoxarifado no térreo, montagem no mezanino</span></div>
+                </div>
+                <p class="nota-ex">A integração com elevador é feita com o fabricante dele (a interface muda de marca para marca e de modelo para modelo) e entra como projeto. Tem um prédio com elevador? Vamos estudar juntos.</p>
+                <a class="botao cheio" href="../contato.html?interesse=eciton&amp;origem=elevador" style="margin-top:24px">Tenho um projeto com elevador</a>
+            </div>
+            <figure class="io-ligacao io-predio" aria-label="Um Atta usa o elevador para subir do térreo ao segundo andar">
+                <svg viewBox="0 0 460 320" role="img" aria-label="Prédio de três andares com elevador: o Atta entra no elevador no térreo, sobe e sai no 2º andar">
+                    <g font-family="JetBrains Mono, monospace" font-size="10" fill="#8E9BAE">
+                        <rect x="20" y="20" width="420" height="290" rx="6" fill="#0A0F17" stroke="#2A3646"/>
+                        <path d="M20 116 H440 M20 212 H440" stroke="#2A3646" stroke-width="2"/>
+                        <text x="30" y="40">2º andar · enfermaria</text>
+                        <text x="30" y="136">1º andar</text>
+                        <text x="30" y="232">térreo · farmácia</text>
+                        <rect x="200" y="20" width="70" height="290" fill="rgba(165,123,255,.05)" stroke="#2A3646" stroke-dasharray="4 3"/>
+                        <path d="M40 300 H200 M270 108 H430" stroke="#1E7BFF" stroke-width="3" opacity=".8"/>
+                        <g>
+                            <animateTransform attributeName="transform" type="translate" values="0 216; 0 216; 0 24; 0 24; 0 216" keyTimes="0;0.3;0.55;0.85;1" dur="10s" repeatCount="indefinite"/>
+                            <rect x="204" y="0" width="62" height="88" rx="3" fill="rgba(165,123,255,.14)" stroke="#A57BFF" stroke-width="2"/>
+                        </g>
+                        <g>
+                            <animateTransform attributeName="transform" type="translate" values="60 290; 235 290; 235 290; 235 98; 235 98; 380 98; 380 98; 60 290" keyTimes="0;0.25;0.3;0.55;0.6;0.8;0.99;1" dur="10s" repeatCount="indefinite"/>
+                            <rect x="-18" y="-14" width="36" height="24" rx="5" fill="#0B0F15" stroke="#2BD46A" stroke-width="2"/>
+                            <rect x="-9" y="-8" width="18" height="10" rx="2" fill="#FF8A3D"/>
+                        </g>
+                        <text x="262" y="36" text-anchor="end" fill="#A57BFF">elevador</text>
+                    </g>
+                </svg>
+            </figure>
+        </div>
+    </div></div>
+</section>
+
+<section class="bloco esc bloco-2" id="por-dentro">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Por dentro</span>
+            <h2 class="titulo-l">Um módulo pequeno, parte da <em>frota.</em></h2>
+        </div>
+        <div class="itens">
+            <div><span class="k">ligações</span><h3>4 saídas e 4 entradas</h3><p>Saídas a relé para abrir porta, acender semáforo ou sinalizar; entradas para sensor de porta, botão de cruzamento e alarme de incêndio.</p></div>
+            <div><span class="k">rede</span><h3>A mesma rede da frota</h3><p>Fala com os Atta pelo mesmo canal criptografado. Cada empresa só enxerga os próprios dispositivos.</p></div>
+            <div><span class="k">configuração</span><h3>Configurado pelo Eciton</h3><p>Na tela Dispositivos: o que cada saída e cada entrada faz, o estado ao vivo e o histórico.</p></div>
+            <div><span class="k">falha</span><h3>Falha para o lado seguro</h3><p>Sem energia, sem rede ou com o sensor em dúvida, a passagem fica fechada. Ninguém entra às cegas.</p></div>
+            <div><span class="k">teste</span><h3>Testado antes de instalar</h3><p>O módulo e a porta rodam no Atta virtual, com a frota, na planta da sua fábrica.</p></div>
+            <div><span class="k">atualização</span><h3>Atualizado pelo Wi-Fi</h3><p>Como os Atta, recebe as versões novas a partir do Eciton.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="bloco cla" id="perguntas">
+    <div class="faixa faq">
+        <div>
+            <span class="pg-cap">Perguntas</span>
+            <h2 class="titulo-l">O que perguntam sobre o <em>I/O.</em></h2>
+        </div>
+        <div class="legado"><div class="perguntas">
+                <details><summary>Funciona com qualquer porta automática?</summary><p>Com as que aceitam um comando externo para abrir, como um botão ou um radar: a grande maioria das portas automáticas industriais e comerciais. Na visita técnica a gente confere a entrada de comando e onde fica o sensor de porta aberta.</p></details>
+                <details><summary>E se a porta não abrir?</summary><p>O Atta não passa: ele espera antes da porta, e o Eciton avisa quanto tempo ele está esperando e por quê. Nada entra sem o sensor confirmar que a porta abriu.</p></details>
+                <details><summary>Preciso de um módulo por porta?</summary><p>Uma porta por módulo é o mais simples. Um semáforo de cruzamento com botão e o alarme de incêndio podem dividir o mesmo módulo, conforme a distância entre eles.</p></details>
+                <details><summary>O Eciton I/O substitui a segurança da porta?</summary><p>Não. Os sensores e o fechamento seguro da própria porta continuam valendo, para pessoas e para os Atta. O módulo só pede para abrir e confere se abriu.</p></details>
+                <details><summary>Quando o elevador fica pronto?</summary><p>A integração com elevador está em projeto e depende do fabricante do elevador, porque cada um tem a sua interface. Ela entra caso a caso, como projeto. Se você tem um prédio com elevador, fale com a gente: é assim que o primeiro sai.</p></details>
+                <details><summary>Serve sem o Atta?</summary><p>O Eciton I/O foi feito para a frota: ele traduz o que os Atta pedem (passagem, cruzamento) para portas e semáforos. Sem veículos, ele não tem a quem servir.</p></details>
+            </div></div>
+    </div>
+</section>
+
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Tem porta, cruzamento ou <em>elevador</em> no caminho?</h2>
+            <p class="lead">Na visita técnica a gente confere a entrada de comando da porta e onde fica o sensor. Elevador entra como projeto, com o fabricante.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=eciton&amp;origem=eciton-io">Falar sobre a minha planta</a>
+                <a class="bt bt-linha" href="../agv/eciton.html">Voltar ao Eciton</a>
+            </div>
+        </div>
+        <p class="equipe">O Eciton I/O foi feito para a frota: ele traduz o que os Atta pedem (passagem, cruzamento) para portas e semáforos. <a href="../agv/index.html">Ver o AGV completo</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="../assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="../agv/index.html">AGV</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="../index.html#engenharia">Engenharia</a><a href="../sobre.html">Sobre</a><a href="../contato.html">Contato</a><a href="../privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
+    </div>
+</footer>
+
+<script src="../assets/v5.js?v=202612062"></script>
+<script src="../assets/site.js?v=202612062" defer></script>
+<script src="../assets/eciton-io.js?v=202612062" defer></script>
+</body>
+</html>

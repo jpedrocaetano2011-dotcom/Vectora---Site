@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eciton · AGV E4M</title>
+<meta name="description" content="Eciton, a supervisão da frota do AGV da E4M: despacho pelos postos, pedidos programados, Controle de Tráfego, baterias, planta 3D a partir do DXF, simulação, indicadores e a assistente Mira. Tudo pelo navegador.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4M · Engineering for Motion">
+<meta property="og:title" content="Eciton · a supervisão da frota do AGV E4M">
+<meta property="og:description" content="Eciton, a supervisão da frota do AGV da E4M: despacho pelos postos, pedidos programados, Controle de Tráfego, baterias, planta 3D a partir do DXF, simulação, indicadores e a assistente Mira. Tudo pelo navegador.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://vectora-sandy.vercel.app/agv/eciton">
+<link rel="canonical" href="https://vectora-sandy.vercel.app/agv/eciton">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/v5.css?v=202612062">
+<link rel="stylesheet" href="../assets/legado.css?v=202612062">
+</head>
+<body data-pagina="eciton" class="sec-agv">
+
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo topo-solto">
+    <div class="topo-in">
+        <a class="marca" href="../index.html" aria-label="E4M, início"><img src="../assets/marca.webp" alt="E4M" width="97" height="32"></a>
+        <nav class="menu" id="menu" aria-label="Páginas">
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="../agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="../agv/atta.html"><b><img class="mp-logo" src="../assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="../agv/eciton.html"><b><img class="mp-logo" src="../assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="../agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="../agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
+            </div>
+            <a href="../index.html#engenharia">Engenharia</a>
+            <a href="../sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="../contato.html">Fale com a E4M</a>
+        </nav>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+</header>
+<div class="prod-barra">
+    <div class="prod-in">
+        <a class="prod-nome" href="../agv/index.html"><b>AGV</b><span>E4M</span></a>
+        <nav class="prod-nav" aria-label="AGV"><a href="../agv/index.html">Visão geral</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html" aria-current="page">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <a class="bt bt-azul prod-cta" href="../contato.html?interesse=atta">Pedir simulação</a>
+    </div>
+</div>
+<main>
+<!-- 1. ABERTURA -->
+<section class="pg-hero esc">
+    <div class="faixa pg-hero-in">
+        <div>
+            <span class="pg-cap">AGV · a supervisão da frota</span>
+            <h1 class="pg-logo"><img src="../assets/eciton.svg" alt="Eciton" width="520" height="140"></h1>
+            <p class="lead">Recebe os pedidos dos postos (ou pede sozinho, no ritmo do consumo), escolhe o Atta certo, organiza a fila e coordena o tráfego. A sua planta vira 3D e os indicadores mostram o que a frota rendeu. Tudo pelo navegador.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=eciton">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="#operar">Ver como funciona</a>
+            </div>
+            <p class="porque"><b>Por que Eciton?</b> É o gênero das formigas de correição. Elas organizam o próprio trânsito em faixas de ida e de volta, sem ninguém no comando. É o que o Eciton faz com a sua frota.</p>
+        </div>
+        <div class="legado"><figure class="painel-ec" aria-label="Painel do Eciton com três veículos ao vivo">
+                <div class="janela-barra"><i></i><i></i><i></i><span>Eciton · Fábrica 1</span><b class="painel-hora" id="ecHora">07:42</b></div>
+                <div class="painel-ec-corpo">
+                    <svg class="painel-mapa" id="ecMapa" viewBox="0 0 400 260" aria-hidden="true"></svg>
+                    <div class="painel-cartoes" id="ecCartoes"></div>
+                </div>
+                <div class="painel-rodape"><span><i class="ponto-vivo"></i>ao vivo</span><span id="ecEntregas">0 entregas hoje</span></div>
+            </figure></div>
+    </div>
+</section>
+
+<!-- 2. O QUE ELE FAZ -->
+<section class="bloco cla" id="destaques">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">O que vem no Eciton</span>
+            <h2 class="titulo-l">Uma frota. Um <em>sistema.</em></h2>
+            <p class="lead-esc">Quatro trabalhos que hoje dependem de alguém lembrar, ligar ou correr atrás. Cada um tem a sua tela, e a Mira ajuda em todas.</p>
+        </div>
+        <div class="itens" style="--col:4">
+            <div><span class="k">01 · operar</span><h3>Despacho e pedidos</h3><p>O posto aperta o botão, ou o botão pede sozinho no ritmo do consumo. O Eciton escolhe o Atta e o caminho.</p></div>
+            <div><span class="k">02 · tráfego e energia</span><h3>Tráfego e baterias</h3><p>Um por vez no cruzamento, trecho fechado com rota refeita, recarga na hora certa.</p></div>
+            <div><span class="k">03 · a planta</span><h3>Planta em 3D</h3><p>O DXF do AutoCAD vira o gêmeo digital da fábrica, com as rotas desenhadas por cima.</p></div>
+            <div><span class="k">04 · gerenciar</span><h3>Indicadores e equipe</h3><p>Entregas, disponibilidade e tempo de gente liberado, com papéis para quem opera, mantém e gerencia.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. MIRA -->
+<section class="ant esc bloco-2" id="mira">
+    <div class="faixa"><div class="legado">
+        <div class="caixa mira-grade">
+            <div>
+                <span class="olho">Mira · assistente com IA</span>
+                <h2 style="margin-top:14px">Pergunte para a Mira. Ela vê a mesma tela que você.</h2>
+                <p class="texto">A Mira conhece o Eciton de ponta a ponta e enxerga o que está acontecendo agora na frota. Responde em português, curto e direto, para quem opera, mantém ou gerencia. Ela não mexe em nada sozinha.</p>
+                <div class="mira-planos">
+                    <div><b>Mira</b><span>vem no pacote</span><ul><li>Como fazer qualquer coisa no Eciton</li><li>O que a tela está mostrando agora</li><li>Sugestões de pergunta em cada tela</li></ul></div>
+                    <div class="pro"><b>Mira Pro</b><span>adicional</span><ul><li>Diagnóstico com o histórico do dia</li><li>Resumo do turno e análise dos indicadores</li><li>"A Mira notou": o aviso aparece sozinho</li><li>Sugere a ação; quem confirma é você</li></ul></div>
+                </div>
+                <div class="mira-nome-porque"><b>Por que Mira?</b><p>De <em>mirar</em>: olhar com atenção e apontar onde está o problema, que é o trabalho dela no meio da frota. E Mira também é o nome de uma estrela, a "maravilhosa" da constelação da Baleia, que fica mais brilhante de tempos em tempos: discreta no dia a dia, aparece quando precisa. Ao lado do Eciton e do Atta, que são formigas, ela é quem olha a colônia de cima.</p></div>
+                <p class="mira-nota">Controle do veículo, parâmetros, emergência, planta e usuários ficam sempre com as pessoas. Toda ação sugerida pela Mira e confirmada fica registrada com o nome de quem confirmou.</p>
+            </div>
+            <figure class="mira-demo mira-anim" id="miraAnim" data-momento="1" aria-label="A Mira em três momentos: responde a pergunta, nota um problema sozinha e propõe uma ação que você confirma">
+                <div class="md-topo"><b>✦ Mira <em>Pro</em></b><span>Visão geral</span></div>
+                <div class="md-abas" role="tablist" aria-label="Momentos da Mira">
+                    <button type="button" role="tab" data-m="1" aria-selected="true">1 · Você pergunta</button>
+                    <button type="button" role="tab" data-m="2" aria-selected="false">2 · Ela nota sozinha</button>
+                    <button type="button" role="tab" data-m="3" aria-selected="false">3 · Propõe, você confirma</button>
+                </div>
+                <div class="md-palco">
+                    <div class="md-momento" data-m="1">
+                        <div class="md-msg eu">Quantos pedidos atrasaram hoje?</div>
+                        <div class="md-msg ela">3 de 212, todos do kit da Submontagem 3, entre 10:40 e 11:00. Nesse tempo o G1 ficou parado por obstáculo no corredor sul, ao lado da Prensa 2.</div>
+                    </div>
+                    <div class="md-momento" data-m="2">
+                        <div class="md-notou"><span>A Mira notou</span><p>G1 está parado (obstáculo) há 4 min em SUL26. É a 3ª vez hoje no mesmo ponto, sempre na troca de turno da prensa: provavelmente um carrinho deixado no corredor.</p><span class="md-botao">Explicar</span></div>
+                    </div>
+                    <div class="md-momento" data-m="3">
+                        <div class="md-msg ela">Enquanto o corredor não libera, o kit da Submontagem 3 vai atrasar. Sugiro passar o pedido na frente:
+                            <span class="md-acao">Mudar a prioridade do pedido 214: alta</span>
+                            <span class="md-confirma"><i>Confirmar</i><i>Agora não</i></span></div>
+                        <div class="md-feito">✓ Feito. Registrado com o nome de quem confirmou, 10:46.</div>
+                    </div>
+                </div>
+                <figcaption>Exemplo ilustrativo de conversa. A Mira não mexe em nada sozinha.</figcaption>
+            </figure>
+        </div>
+    </div></div>
+</section>
+
+<!-- CAPÍTULO 01 -->
+<section class="capitulo cla" id="operar">
+    <div class="faixa capitulo-in">
+        <span class="capitulo-n" aria-hidden="true">01</span>
+        <div>
+            <h2 class="titulo-l">Operar.</h2>
+            <p class="lead-esc">O posto pede, o Eciton escolhe quem vai, e o turno se cumpre sozinho, mesmo com o site fechado.</p>
+            <nav class="capitulo-lista" aria-label="Operar"><a href="#despacho">Despacho e fila</a><a href="#programacao">Pedidos programados</a><a href="#turnos">Turnos</a></nav>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="despacho">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Despacho e fila</span>
+            <h2 class="titulo-l">O posto pede. O Eciton escolhe <em>quem vai.</em></h2>
+            <p class="lead">Cada posto tem um tablet com os seus botões, como “Pedir kit” ou “Levar vazio”. O pedido chega ao Eciton, que olha a frota inteira e manda o Atta que pode atender mais rápido.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="desp" id="cenaDespacho">
+                <div class="desp-tablet">
+                    <div class="tab-topo"><b>Montagem 2</b><span>posto</span></div>
+                    <div class="tab-estado" id="dTabEstado"><span>Nada pendente</span></div>
+                    <div class="tab-botoes">
+                        <span class="tab-bt principal" id="dBtKit">Pedir kit<i class="toque"></i></span>
+                        <span class="tab-bt">Levar vazio</span>
+                    </div>
+                </div>
+                <div class="desp-cerebro">
+                    <div class="cer-topo"><b>Eciton</b><span id="dCerTitulo">esperando pedidos</span></div>
+                    <ul class="cer-lista" id="dCandidatos">
+                        <li data-c="1"><b>Atta 01</b><span>em missão · 2 na fila</span><em>✕</em></li>
+                        <li data-c="3"><b>Atta 03</b><span>fora do turno</span><em>✕</em></li>
+                        <li data-c="2"><b>Atta 02</b><span>livre · a 18 m do almoxarifado</span><em>✓</em></li>
+                    </ul>
+                    <div class="cer-envio" id="dEnvio">Missão <b>M020</b> enviada para <b>Atta 02</b></div>
+                </div>
+                <svg class="desp-mapa" id="dMapa" viewBox="0 0 320 220" aria-hidden="true"></svg>
+            </div>
+            <ol class="passos-ec" id="dPassos">
+                <li><b>Pedido no tablet</b><span>Um toque no posto. Pedido urgente pede o PIN de um líder.</span></li>
+                <li><b>O Eciton escolhe</b><span>Descarta quem está ocupado, fora do turno ou sem sinal.</span></li>
+                <li><b>A missão sai com a rota</b><span>O Atta escolhido recebe os passos e o caminho.</span></li>
+                <li><b>O posto vê chegar</b><span>O tablet avisa a chegada e o operador confirma.</span></li>
+            </ol>
+            <div class="fila-grade desp-fila">
+            <div>
+                <h3 class="sub-desp">Cada missão é uma lista de passos. A fila não deixa ninguém parado.</h3>
+                <p class="texto" style="margin-top:16px">Uma missão diz o que fazer, passo a passo: sair do berço, ir ao almoxarifado, prender o kit, levar até o posto, soltar. Os pedidos que chegam entram na fila e saem na ordem certa. O urgente passa na frente.</p>
+                <ul class="turno-regras">
+                    <li>Missões montadas por você, com os passos que o seu fluxo pede</li>
+                    <li>Fila por ordem de chegada, com pedido urgente na frente</li>
+                    <li>Pedido programado: o botão do posto pede sozinho, no ritmo em que o material é consumido</li>
+                    <li>Histórico de cada missão: quem pediu, quem levou, quanto demorou</li>
+                </ul>
+            </div>
+            <div class="fila-painel" id="cenaFila">
+                <div class="fila-exec">
+                    <div class="fila-exec-topo"><span class="rot">Em execução · Atta 01</span><b id="fExecNome">K-204 · Montagem 2</b></div>
+                    <ol class="fila-passos" id="fPassos">
+                        <li>Sair do berço</li><li>Ir ao almoxarifado</li><li>Prender o kit</li><li>Ir até a Montagem 2</li><li>Soltar o kit</li><li>Concluída</li>
+                    </ol>
+                    <div class="barra fila-barra"><i id="fBarra"></i></div>
+                </div>
+                <div class="fila-lista-topo"><span class="rot">Fila</span><span id="fConta">2 pedidos</span></div>
+                <div class="fila-lista" id="fLista"></div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc bloco-2" id="programacao">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Pedidos programados</span>
+            <h2 class="titulo-l">O botão pede <em>sozinho.</em></h2>
+            <p class="lead">Você diz quanto tempo o material dura no posto. O Eciton mede quanto leva cada viagem e pede na hora certa, para o Atta chegar antes de acabar.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="prog-grade">
+                <figure class="prog-cena" id="cenaProg" aria-label="Linha do tempo de um posto programado pelo consumo: o material dura 5 minutos, a viagem leva 2 e o pedido sai sozinho antes de acabar">
+                    <div class="prog-tablet" aria-hidden="true">
+                        <div class="pt-topo"><b>Prensa 1</b><span id="progHora">08:00</span></div>
+                        <div class="pt-botao"><b>Blanks da prensa</b><small>Kit · Atta E</small></div>
+                        <div class="pt-auto" id="progAuto"><i></i><span>automático · próximo pedido em 2:30</span></div>
+                        <div class="pt-acoes"><span>Pular este</span><span>Pausar</span></div>
+                    </div>
+                    <svg class="prog-svg" id="progSvg" viewBox="0 0 420 212" aria-hidden="true"></svg>
+                    <figcaption class="prog-legenda"><span><i class="pl-nivel"></i>material no posto</span><span><i class="pl-pedido"></i>pedido automático</span><span><i class="pl-viagem"></i>viagem do Atta</span></figcaption>
+                </figure>
+                <ul class="prog-lista">
+                    <li><b>Pelo consumo, a cada X minutos ou em horários fixos</b><span>"O material dura 5 min", "a cada 20 min" ou "07:30, 10:00 e 14:00". Com o horário em que vale e os dias da semana.</span></li>
+                    <li><b>Nunca dois em aberto</b><span>Se o pedido anterior não chegou, o próximo espera. A frota não enche de pedidos repetidos.</span></li>
+                    <li><b>Quem está no posto manda</b><span>O tablet pausa (linha parada, troca de ferramenta), retoma e pula o próximo, com o motivo e, se quiser, o PIN da pessoa.</span></li>
+                    <li><b>Aprende com o dia</b><span>"A Prensa 1 adiantou 4 vezes hoje: o material parece durar 4 min, não 5." Um toque ajusta.</span></li>
+                    <li><b>Cabe na frota?</b><span>O Eciton soma as viagens por hora programadas e avisa antes de passar do que a frota faz.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="turnos">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Turnos e horários</span>
+            <h2 class="titulo-l">Você define o turno. O Atta <em>obedece.</em></h2>
+            <p class="lead">Turnos, almoço e jantar (a frota vai para o berço e volta sozinha) e paradas planejadas. Perto do fim do turno, o Atta termina a entrega que está fazendo e só depois volta para o berço.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="turno-cena">
+                <aside class="rotina-card" aria-label="Configuração de rotina do Atta 01">
+                    <div class="rc-topo"><b>Rotina</b><span>Atta 01</span></div>
+                    <div class="rc-linha"><span>Berço</span><b>B1</b></div>
+                    <div class="rc-linha rc-check-linha"><span class="rc-check">✓</span><b>Trabalha no 1º turno</b></div>
+                    <div class="rc-horas">
+                        <div class="rc-campo" id="rcInicio"><span>Início</span><b>07:00</b></div>
+                        <div class="rc-campo" id="rcFim"><span>Fim</span><b>17:00</b></div>
+                    </div>
+                    <div class="rc-dias" id="rcDias" aria-label="Dias do turno: segunda a sexta">
+                        <i class="on">S</i><i class="on">T</i><i class="on">Q</i><i class="on">Q</i><i class="on">S</i><i>S</i><i>D</i>
+                    </div>
+                    <div class="rc-linha rc-volta"><span>Parado sem missão, volta ao berço em</span><b>60 s</b></div>
+                    <p class="rc-agora" id="rcAgora">regra valendo agora</p>
+                </aside>
+                <div class="turno-palco-caixa">
+                    <div class="turno-palco" id="turnoPalco" role="img" aria-label="Atta 01 cumprindo o turno: sai às 07:00, termina a entrega antes das 17:00 e não sai no sábado">
+                        <div class="camera" id="cameraTurno"></div>
+                        <div class="balao-turno" id="balaoTurno" aria-hidden="true">
+                            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0A0F17" stroke="currentColor" stroke-width="2"/><g stroke="#4A5B70" stroke-width="1.6" stroke-linecap="round"><path d="M20 5v3M20 32v3M5 20h3M32 20h3"/></g><line id="btHora" x1="20" y1="20" x2="20" y2="11" stroke="#E9EEF5" stroke-width="2.4" stroke-linecap="round"/><line id="btMin" x1="20" y1="20" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#E9EEF5"/></svg>
+                            <div><b id="btTexto">seg 06:56</b><span id="btEstado">fora do turno</span></div>
+                        </div>
+                    </div>
+                    <div class="capitulos" id="turnoCapitulos" role="group" aria-label="Momentos da animação">
+                        <button type="button" data-cap="0"><span>Início do turno</span><i></i></button>
+                        <button type="button" data-cap="1"><span>Fim do turno</span><i></i></button>
+                        <button type="button" data-cap="2"><span>Fim de semana</span><i></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPÍTULO 02 -->
+<section class="capitulo cla" id="trafego-energia">
+    <div class="faixa capitulo-in">
+        <span class="capitulo-n" aria-hidden="true">02</span>
+        <div>
+            <h2 class="titulo-l">Tráfego e energia.</h2>
+            <p class="lead-esc">Vários Atta no mesmo corredor, como um organismo: ninguém disputa o cruzamento e ninguém fica sem bateria no meio da rota.</p>
+            <nav class="capitulo-lista" aria-label="Tráfego e energia"><a href="#trafego">Controle de Tráfego</a><a href="#baterias">Baterias</a></nav>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="trafego">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Controle de Tráfego</span>
+            <h2 class="titulo-l">Um por vez no cruzamento. Caminho fechado, <em>outro caminho.</em></h2>
+            <p class="lead">Cada Atta reserva o cruzamento antes de entrar e solta depois de passar. Se o líder fecha um trecho, o Eciton refaz a rota de quem está andando, e o Atta troca no próximo ponto.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="ct-cena">
+                <div class="ct-palco">
+                    <svg id="ctSvg" viewBox="0 0 640 340" role="img" aria-label="Controle de Tráfego em quatro momentos: cruzamento, trecho fechado, obstáculo e Atta sem bateria">
+                        <g class="ct-corredores">
+                            <rect x="60" y="60" width="520" height="220" rx="14"/>
+                            <path d="M320 60V280"/><path d="M60 170H580"/>
+                        </g>
+                        <g id="ctFechados"></g>
+                        <path id="ctRota" class="ct-rota" d=""/>
+                        <rect id="ctZona" class="ct-zona" x="298" y="148" width="44" height="44" rx="6"/>
+                        <g id="ctCaixa" class="ct-caixa" opacity="0"><rect x="-12" y="-12" width="24" height="24" rx="3"/><path d="M-12 -12L12 12M12 -12L-12 12"/></g>
+                        <g id="ctA" class="ct-atta"><circle class="halo" r="20"/><rect x="-13" y="-8" width="26" height="16" rx="4"/><path class="frente" d="M13 -5L18 0L13 5"/><text y="4">A</text></g>
+                        <g id="ctB" class="ct-atta b"><circle class="halo" r="20"/><rect x="-13" y="-8" width="26" height="16" rx="4"/><path class="frente" d="M13 -5L18 0L13 5"/><text y="4">B</text></g>
+                        <g id="ctBat" class="ct-bat" opacity="0"><rect x="-17" y="-30" width="34" height="16" rx="4"/><text y="-18">2%</text></g>
+                    </svg>
+                    <p class="ct-legenda" id="ctLegenda" aria-live="polite"></p>
+                </div>
+                <div class="capitulos ct-caps" id="ctCaps" role="group" aria-label="Momentos do Controle de Tráfego">
+                    <button type="button" data-cap="0"><span>Cruzamento</span><i></i></button>
+                    <button type="button" data-cap="1"><span>Trecho fechado</span><i></i></button>
+                    <button type="button" data-cap="2"><span>Obstáculo</span><i></i></button>
+                    <button type="button" data-cap="3"><span>Sem bateria</span><i></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc bloco-2" id="baterias">
+    <div class="faixa"><div class="legado">
+        <div class="caixa bt-grade">
+            <div>
+                <span class="olho">Baterias</span>
+                <h2 style="margin-top:14px">A carga de cada Atta à vista, e a recarga na hora certa.</h2>
+                <p class="texto" style="margin-top:16px">Um cartão por Atta com a carga e o que ele está fazendo. O Eciton manda carregar quando a bateria baixa, aproveita o intervalo e o tempo parado (recarga de oportunidade), organiza a fila dos carregadores e respeita o horário de ponta da energia. Ficou crítica? Alerta por e-mail.</p>
+                <ul class="lista-ok">
+                    <li>Regras por modelo: carga alvo, quando ir carregar e o mínimo para aceitar missão</li>
+                    <li>Horário de ponta no calendário, com liberação de emergência</li>
+                    <li>A fila dos carregadores, com quem está carregando e quem espera</li>
+                    <li>O gráfico do dia, da semana e do mês, e os alertas por e-mail</li>
+                </ul>
+                <p class="mira-nota">O Eciton já está pronto para a medição de bateria do Atta de produção; no protótipo, a carga é estimada pelo uso.</p>
+            </div>
+            <figure class="bt-anim" id="batAnim" aria-label="Frota › Baterias: três Atta descarregando, um vai carregar, outro espera na fila, e no horário de ponta a recarga espera">
+                <div class="janela-barra"><i></i><i></i><i></i><span>Eciton · Frota › Baterias</span><b class="painel-hora" id="batHora">10:00</b></div>
+                <div class="bt-corpo">
+                    <div class="bt-cartoes" id="batCartoes"></div>
+                    <div class="bt-meio">
+                        <div class="bt-caixa"><span>Carregador · berço B1</span><b id="batCarregador">livre</b></div>
+                        <div class="bt-caixa"><span>Fila</span><b id="batFila">ninguém</b></div>
+                    </div>
+                    <div class="bt-linha" aria-hidden="true">
+                        <div class="bt-ponta" style="left:75%;width:18.75%"><span>ponta</span></div>
+                        <i id="batCursor"></i>
+                        <div class="bt-horas"><span>06h</span><span>10h</span><span>14h</span><span>18h</span><span>22h</span></div>
+                    </div>
+                    <p class="bt-alerta" id="batAlerta" aria-live="polite"></p>
+                </div>
+                <div class="capitulos bt-caps" id="batCaps" role="group" aria-label="Momentos das baterias">
+                    <button type="button" data-cap="0"><span>Cada Atta no cartão</span><i></i></button>
+                    <button type="button" data-cap="1"><span>Recarga e fila</span><i></i></button>
+                    <button type="button" data-cap="2"><span>Horário de ponta</span><i></i></button>
+                </div>
+                <figcaption>Exemplo ilustrativo, com a carga estimada.</figcaption>
+            </figure>
+        </div>
+    </div></div>
+</section>
+
+<!-- CAPÍTULO 03 -->
+<section class="capitulo cla" id="a-planta">
+    <div class="faixa capitulo-in">
+        <span class="capitulo-n" aria-hidden="true">03</span>
+        <div>
+            <h2 class="titulo-l">A sua planta.</h2>
+            <p class="lead-esc">Do desenho que a fábrica já tem ao gêmeo digital, com as suas máquinas e a frota andando.</p>
+            
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="planta">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">A sua planta</span>
+            <h2 class="titulo-l">Do AutoCAD ao <em>gêmeo digital.</em></h2>
+            <p class="lead">Você importa o DXF (ou uma imagem do layout), alinha por dois pontos e desenha as rotas por cima. Com um clique a planta fica em 3D, com as suas máquinas e a frota andando.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="planta-grade">
+                <div class="planta-tela">
+                    <div class="planta-chip" id="pChip">galpao_A.dxf</div>
+                    <div class="planta-3d" id="pPalco">
+                        <svg id="pSvg" viewBox="0 0 600 340" aria-label="A planta sendo montada sobre o desenho do CAD e virando 3D"></svg>
+                        <div class="p3d-blocos" id="pBlocos" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <ol class="passos-ec vertical" id="pPassos">
+                    <li><b>Importa o DXF</b><span>O desenho do AutoCAD, com as camadas. Paredes viram obstáculo. Também aceita uma imagem.</span></li>
+                    <li><b>Alinha por dois pontos</b><span>Clica num canto do desenho e onde ele fica; a escala vem do arquivo.</span></li>
+                    <li><b>Desenha as rotas</b><span>Linhas, curvas e ramais que o Atta segue no chão.</span></li>
+                    <li><b>Marca cruzamentos e postos</b><span>Onde passa um por vez, onde cada um para e as faixas de pedestre.</span></li>
+                    <li><b>Vira 3D</b><span>Cada máquina com o seu modelo; o GLB do fabricante, se tiver.</span></li>
+                    <li><b>Põe a frota para rodar</b><span>Virtual, na simulação, ou de verdade, ao vivo.</span></li>
+                    <li><b>Mostra os mapas de calor</b><span>Onde os Atta esperam no tráfego, onde o Wi-Fi é fraco, onde param por obstáculo, onde a fita está gasta e quanto cada posto espera. Antes que vire parada de linha.</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPÍTULO 04 -->
+<section class="capitulo cla" id="gerenciar">
+    <div class="faixa capitulo-in">
+        <span class="capitulo-n" aria-hidden="true">04</span>
+        <div>
+            <h2 class="titulo-l">Gerenciar.</h2>
+            <p class="lead-esc">O que a frota rendeu e as ferramentas de quem acompanha, resolve e confere.</p>
+            <nav class="capitulo-lista" aria-label="Gerenciar"><a href="#indicadores">Indicadores</a><a href="#dia-a-dia">No dia a dia</a></nav>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc" id="indicadores">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Indicadores</span>
+            <h2 class="titulo-l">Números que a diretoria <em>entende.</em></h2>
+            <p class="lead">Entregas, disponibilidade, onde o tempo foi e quanto tempo de gente ficou livre. Por dia, semana, posto e veículo, e o relatório do piloto sai pronto em PDF.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="ind-painel" id="indPainel">
+                <div class="ind-rot"><span>Semana de exemplo · metalúrgica de demonstração com 6 Atta</span></div>
+                <div class="ind-tiles">
+                    <div class="ind-tile"><span>Entregas na semana</span><b data-conta="1184" data-casas="0">1.184</b><small>+9% sobre a anterior</small></div>
+                    <div class="ind-tile"><span>Disponibilidade da frota</span><b data-conta="97.4" data-casas="1" data-sufixo="%">97,4%</b><small>fora as paradas planejadas</small></div>
+                    <div class="ind-tile"><span>Tempo médio do pedido à entrega</span><b data-conta="4.2" data-casas="1" data-sufixo=" min">4,2 min</b><small>no programado: antes de acabar</small></div>
+                    <div class="ind-tile"><span>Tempo de gente liberado</span><b data-conta="63" data-casas="0" data-sufixo=" h">63 h</b><small>que iam para empurrar carrinho</small></div>
+                </div>
+                <div class="ind-graficos">
+                    <figure class="ind-grafico">
+                        <figcaption>Entregas por dia</figcaption>
+                        <div class="ind-barras" id="indBarras" role="img" aria-label="Entregas por dia na semana de exemplo: segunda 212, terça 228, quarta 219, quinta 241, sexta 236, sábado 48"></div>
+                    </figure>
+                    <figure class="ind-grafico">
+                        <figcaption>Onde o tempo da frota foi</figcaption>
+                        <div class="ind-pilha" id="indPilha" role="img" aria-label="Tempo da frota: 58% andando em missão, 24% pegando e entregando, 6% esperando passagem, 12% em manutenção planejada"></div>
+                        <ul class="ind-legenda" id="indLegenda"></ul>
+                        <p class="ind-nota">Esperando passagem subiu? O cruzamento da prensa pede um desvio, e a simulação mostra quanto ganha.</p>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ant esc bloco-2" id="dia-a-dia">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">No dia a dia</span>
+            <h2 class="titulo-l">Quem opera, quem mantém, <em>quem gerencia.</em></h2>
+            <p class="lead">Além de despachar e organizar a frota, o Eciton é onde a equipe acompanha, resolve e confere. Escolha uma ferramenta.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="explorador">
+                <div class="seletores">
+                    <div class="grupo">
+                        <h3>Ferramentas</h3>
+                        <div class="opcoes" id="abasDia">
+                            <button type="button" class="opcao" data-aba="mapa" aria-pressed="true">Mapa ao vivo</button>
+                            <button type="button" class="opcao" data-aba="controle" aria-pressed="false">Controle manual</button>
+                            <button type="button" class="opcao" data-aba="diagnostico" aria-pressed="false">Diagnóstico</button>
+                            <button type="button" class="opcao" data-aba="manutencao" aria-pressed="false">Manutenção</button>
+                            <button type="button" class="opcao" data-aba="historico" aria-pressed="false">Histórico</button>
+                            <button type="button" class="opcao" data-aba="papeis" aria-pressed="false">Usuários e papéis</button>
+                            <button type="button" class="opcao" data-aba="ota" aria-pressed="false">Atualização pelo Wi-Fi</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="aba-palco" id="abaPalco">
+                        <div class="aba-tela" data-tela="mapa">
+                            <svg class="aba-mapa" viewBox="0 0 520 320" aria-hidden="true">
+                                <defs><pattern id="gDia" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(99,174,255,.06)"/></pattern></defs>
+                                <rect width="520" height="320" fill="url(#gDia)"/>
+                                <g fill="none" stroke="#1E7BFF" stroke-width="3" opacity=".85" stroke-linecap="round">
+                                    <path id="mdA" d="M60 60 H460 V260 H60 Z"/><path id="mdB" d="M260 60 V260"/><path d="M60 160 H460"/>
+                                </g>
+                                <rect x="244" y="144" width="32" height="32" rx="5" fill="rgba(30,123,255,.12)" stroke="#63AEFF" stroke-dasharray="4 3"/>
+                                <g font-family="JetBrains Mono, monospace" font-size="10" fill="#8E9BAE"><text x="52" y="46">ALMOX.</text><text x="430" y="46">M1</text><text x="430" y="285">M2</text><text x="40" y="285">BERÇO</text></g>
+                                <g><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#mdA"/></animateMotion><circle r="13" fill="#63AEFF" opacity=".2"/><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#0B0F15" stroke="#63AEFF" stroke-width="2"/><text y="-14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#63AEFF">01</text></g>
+                                <g><animateMotion dur="14s" begin="-7s" repeatCount="indefinite"><mpath href="#mdA"/></animateMotion><circle r="13" fill="#2BD46A" opacity=".2"/><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#0B0F15" stroke="#2BD46A" stroke-width="2"/><text y="-14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#2BD46A">02</text></g>
+                                <g><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#mdB"/></animateMotion><circle r="13" fill="#FF8A3D" opacity=".2"/><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#0B0F15" stroke="#FF8A3D" stroke-width="2"/><text y="-14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#FF8A3D">03</text></g>
+                            </svg>
+                            <div class="mapa-ficha"><b>Atta 02</b><span class="pil" style="--c:#2BD46A">em missão</span><dl><dt>Missão</dt><dd>K-205 → M2</dd><dt>Sinal</dt><dd>-58 dBm</dd><dt>Turno</dt><dd>07:00–17:00</dd></dl></div>
+                        </div>
+
+                        <div class="aba-tela" data-tela="controle">
+                            <div class="ctrl">
+                                <div class="ctrl-esq">
+                                    <svg class="joy" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70" fill="#0A0F17" stroke="#1B2533" stroke-width="2"/><path d="M80 18v10M80 132v10M18 80h10M132 80h10" stroke="#2A3646" stroke-width="2"/><line id="joyLinha" x1="80" y1="80" x2="80" y2="80" stroke="#63AEFF" stroke-width="4" stroke-linecap="round"/><circle id="joyKnob" cx="80" cy="80" r="22" fill="#1E7BFF" stroke="#63AEFF" stroke-width="2"/></svg>
+                                    <div class="ctrl-bts"><span class="ctrl-bt" id="ctrlGiro">↻ Girar no lugar</span><span class="ctrl-vel">Velocidade <b>50%</b></span></div>
+                                </div>
+                                <div class="ctrl-dir">
+                                    <svg class="ctrl-arena" viewBox="0 0 260 200" aria-hidden="true"><defs><pattern id="gCtrl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(99,174,255,.07)"/></pattern></defs><rect width="260" height="200" fill="url(#gCtrl)"/><rect id="ctrlObst" x="112" y="14" width="36" height="22" rx="4" fill="#FF8A3D" opacity="0"/><g id="ctrlAgv"><path id="ctrlFeixe" d="M-14 -22 L-26 -70 L26 -70 L14 -22 Z" fill="rgba(44,224,255,.12)"/><rect x="-20" y="-20" width="40" height="40" rx="6" fill="#0B0F15" stroke="#3A6DFF" stroke-width="2.5"/><path d="M-8 -12 L0 -20 L8 -12" fill="none" stroke="#63AEFF" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+                                    <dl class="ctrl-leit"><dt>vx · frente</dt><dd id="ctrlVx">0,00 m/s</dd><dt>vy · lado</dt><dd id="ctrlVy">0,00 m/s</dd><dt>giro</dt><dd id="ctrlW">0,0 rad/s</dd><dt>À frente</dt><dd id="ctrlFrente" class="livre">Livre</dd></dl>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="aba-tela" data-tela="diagnostico">
+                            <div class="diag">
+                                <div class="diag-topo"><div><b>Autoteste · Atta 01</b><span>firmware 0.12.0 · ligado há 3 h 12 min</span></div><span class="ctrl-bt" id="diagBt">Rodar autoteste</span></div>
+                                <ul class="diag-lista" id="diagLista">
+                                    <li data-n="ok" data-d="respondendo">Entradas do painel</li>
+                                    <li data-n="ok" data-d="STOP e emergência coerentes">Botões e emergência</li>
+                                    <li data-n="ok" data-d="esquerdo 1,84 m · direito 1,79 m">Sensores de distância</li>
+                                    <li data-n="ok" data-d="8 sensores lendo a linha">Seguidor de linha</li>
+                                    <li data-n="aviso" data-d="calibração antiga: refaça quando puder">Calibração da linha</li>
+                                    <li data-n="ok" data-d="marcador lido, sem ruído">Leitor de marcadores (RFID)</li>
+                                    <li data-n="ok" data-d="motor respondendo">Garra</li>
+                                    <li data-n="ok" data-d="-58 dBm">Wi-Fi</li>
+                                </ul>
+                                <div class="diag-fim" id="diagFim">7 OK · 1 aviso · <u>Copiar relatório</u></div>
+                            </div>
+                        </div>
+
+                        <div class="aba-tela" data-tela="manutencao">
+                            <div class="man">
+                                <div class="man-card">
+                                    <div class="man-topo"><b>Atta 03</b><span class="man-pil" id="manPil">pronto</span></div>
+                                    <span class="tira man-fita" id="manFita" style="--c:var(--verde)"><i></i><i></i><i></i><i></i><i></i></span>
+                                    <dl><dt>Motivo</dt><dd id="manMotivo">—</dd><dt>Despacho</dt><dd id="manDesp">recebe pedidos</dd></dl>
+                                </div>
+                                <ol class="ota-passos" id="manPassos">
+                                    <li>Um toque na chave: “revisão das rodas”, volta às 14:00</li>
+                                    <li>Sai do despacho e da rotina; a luz fica branca</li>
+                                    <li>Diagnóstico e calibração pela tela Manutenção</li>
+                                    <li>Placa nova? Restaura a cópia da configuração</li>
+                                    <li>Volta à operação no lugar certo</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="aba-tela" data-tela="historico">
+                            <div class="hist">
+                                <div class="hist-filtros" id="histFiltros"><i data-f="todos" class="on">Todos</i><i data-f="seg">Segurança</i><i data-f="mis">Missão</i><i data-f="sis">Sistema</i><i data-f="cfg">Configuração</i><i data-f="site">Ações do site</i><span>Exportar CSV</span></div>
+                                <ul class="hist-lista" id="histLista">
+                                    <li data-c="sis"><time>07:00</time><em>Sistema</em>Turno iniciado · Atta 01</li>
+                                    <li data-c="mis"><time>07:02</time><em>Missão</em>K-204 iniciada · Almox. → Montagem 2</li>
+                                    <li data-c="seg"><time>07:06</time><em>Segurança</em>Obstáculo à frente · parou 4 s e seguiu</li>
+                                    <li data-c="mis"><time>07:09</time><em>Missão</em>K-204 entregue · confirmada no posto</li>
+                                    <li data-c="site"><time>07:15</time><em>Site</em>Pedido urgente U-012 · liberado com PIN de líder</li>
+                                    <li data-c="cfg"><time>07:21</time><em>Config.</em>Rotina do Atta 02 alterada</li>
+                                    <li data-c="seg"><time>07:30</time><em>Segurança</em>Emergência acionada · Atta 03</li>
+                                    <li data-c="sis"><time>07:31</time><em>Sistema</em>Emergência liberada no local</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="aba-tela" data-tela="papeis">
+                            <table class="papeis" id="tabPapeis">
+                                <thead><tr><th></th><th>Admin.</th><th>Operador</th><th>Manut.</th><th>Líder</th><th>Visual.</th><th>Posto</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Ver frota, mapa, histórico e indicadores</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+                                    <tr><td>Comandar veículos e rodar missões</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Criar e editar missões</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Pedir missões</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>do seu posto</td></tr>
+                                    <tr><td>Marcar pedido urgente</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>com PIN</td></tr>
+                                    <tr><td>Planta, veículos, postos e atualização</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Manutenção, diagnóstico e calibração</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+                                    <tr><td>Usuários</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="papeis-nota" id="papeisNota"></p>
+                        </div>
+
+                        <div class="aba-tela" data-tela="ota">
+                            <div class="ota">
+                                <div class="ota-topo"><b>Atta 01</b><span id="otaVersao">0.12.0 → 0.12.1</span></div>
+                                <ol class="ota-passos" id="otaPassos">
+                                    <li>Conferir se está parado e sem missão</li>
+                                    <li>Baixar a versão nova pelo Wi-Fi<span class="barra"><i id="otaBarra"></i></span></li>
+                                    <li>Gravar e reiniciar</li>
+                                    <li>Conferir se a versão nova ligou bem</li>
+                                </ol>
+                                <div class="ota-fim" id="otaFim">0.12.1 rodando ✓</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cena-info" aria-live="polite">
+                        <h3 id="diaTitulo">Mapa ao vivo</h3>
+                        <p id="diaTexto"></p>
+                        <ul id="diaPontos"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bloco cla" id="perguntas">
+    <div class="faixa faq">
+        <div>
+            <span class="pg-cap">Perguntas</span>
+            <h2 class="titulo-l">O que perguntam antes do <em>piloto.</em></h2>
+            <p class="lead-esc" style="margin-top:20px">Não achou a sua? <a class="link" style="margin:0" href="../contato.html?interesse=eciton">Pergunte para a gente</a></p>
+        </div>
+        <div class="legado"><div class="perguntas">
+                <h3 class="perguntas-grupo">No dia a dia</h3>
+                <details><summary>E se a internet cair?</summary><p>Cada Atta guarda na memória a missão que está fazendo e a fila dele, e continua a viagem. Antes de entrar num cruzamento ou num corredor que divide com outro veículo, ele precisa combinar com a frota: sem conexão, para antes da zona e espera, nunca entra às cegas. Pedidos novos dos tablets aguardam a conexão. Quando a rede volta, tudo segue sozinho.</p></details>
+                <details><summary>O que acontece se um corredor for interditado?</summary><p>O líder fecha o trecho no Controle de Tráfego, sem mexer na planta. O Atta que está andando recebe a rota nova e troca no próximo ponto, nunca no meio de um trecho; as próximas missões já saem desviando. Sem outro caminho, o Atta segue a rota dele e o Eciton avisa (reabra o trecho ou cancele a missão). Um Atta parado sem bateria no corredor fecha os trechos dele sozinho até sair.</p></details>
+                <details><summary>Como o Eciton cuida da bateria?</summary><p>Cada modelo tem as regras dele: a carga alvo, quando ir carregar e o mínimo para aceitar missão. O Eciton manda o Atta ao carregador quando a bateria baixa, aproveita o intervalo e o tempo parado, organiza a fila quando dois precisam do mesmo carregador e evita carregar no horário de ponta (com liberação de emergência). Abaixo do crítico, alerta por e-mail.</p></details>
+                <details><summary>Preciso mudar o chão da fábrica?</summary><p>No Atta E-O, basta uma fita contrastante colada no piso e etiquetas RFID nos pontos de parada. Dá para mudar a rota trocando a fita. A versão magnética (-M, sob encomenda) usa fita magnética, mais resistente a sujeira e ao tráfego de empilhadeira.</p></details>
+                <details><summary>É seguro andar perto das pessoas?</summary><p>O Atta anda mais devagar nas zonas marcadas na planta, para sozinho quando os sensores de distância veem pessoa, carrinho ou outro veículo na frente, e só segue com o caminho livre. O botão de emergência no veículo para tudo, e ele só volta a andar depois que alguém rearma no local.</p></details>
+                <details><summary>O Atta passa por porta automática?</summary><p>Passa, com o módulo Eciton I/O ligado ao contato da porta (o mesmo do radar ou do botão) e a um sensor de porta aberta. O Atta pede passagem, a porta abre e ele só segue quando o sensor confirma. Se o módulo ficar sem energia ou sem rede, a passagem fica fechada até ele voltar. A segurança das pessoas na porta continua com os sensores da própria porta. Elevador ainda não: depende de integração com o fabricante do elevador.</p></details>
+                <details><summary>O Eciton controla veículos de outras marcas?</summary><p>Hoje não: o Eciton foi feito junto com o Atta e fala a língua dele. Integração com outros veículos está nos nossos planos.</p></details>
+                <details><summary>Onde ficam os dados da minha fábrica?</summary><p>Na nuvem, com cada empresa separada das outras pelo próprio banco de dados. Cada pessoa entra com a própria conta e só faz o que o papel dela permite.</p></details>
+                <details><summary>E quando um veículo precisa de manutenção?</summary><p>Um toque tira o Atta da operação: ele sai do despacho, não aceita missão e a luz fica branca. O Eciton guarda cópias da configuração de cada veículo, para restaurar numa placa nova, e mostra a documentação do modelo para a equipe de manutenção.</p></details>
+                <details><summary>Quanto tempo leva para começar?</summary><p>Começamos montando a sua planta no Eciton, a partir do DXF que vocês já têm, e rodando a frota virtual. Com a simulação aprovada, o piloto numa rota real.</p></details>
+                <h3 class="perguntas-grupo">Técnicas</h3>
+                <details><summary>Qual protocolo de comunicação vocês usam?</summary><p>MQTT, o protocolo mais usado em Internet das Coisas industrial. Os Atta e o Eciton conversam por um broker MQTT com conexão criptografada (TLS, porta 8883) e certificado conferido. Cada empresa tem as próprias credenciais e só enxerga os próprios veículos. O broker pode ficar na nuvem ou dentro da fábrica: dá para trocar pelo Eciton sem regravar os veículos.</p></details>
+                <details><summary>Integra com o MES ou o ERP da fábrica?</summary><p>Ainda não temos conector pronto para um MES ou ERP específico. O Eciton recebe pedidos de missão por uma interface aberta, a mesma que os tablets dos postos usam, e devolve o andamento de cada pedido. Por ela, o seu MES pode pedir material e saber quando chegou. A integração com o seu sistema (SAP, TOTVS ou outro) faz parte do projeto do piloto.</p></details>
+                <details><summary>Segue algum padrão de mercado, como o VDA 5050?</summary><p>Hoje o Atta usa um protocolo próprio sobre MQTT, feito junto com o Eciton. O VDA 5050, padrão europeu de comunicação entre veículos e gestor de frota, também roda sobre MQTT e está nos nossos planos, junto com a versão LiDAR.</p></details>
+                <details><summary>O que preciso de rede Wi-Fi?</summary><p>Wi-Fi de 2,4 GHz com senha (WPA2) cobrindo as rotas dos veículos. Recomendamos uma rede separada só para eles. Onde o sinal falha, o Atta continua a missão e para antes de cruzamentos e corredores compartilhados até a conexão voltar.</p></details>
+                <details><summary>Preciso abrir alguma porta no firewall da fábrica?</summary><p>Não para entrada. Os veículos e as telas só fazem conexões de saída: os Atta para o broker (porta 8883) e os navegadores para o Eciton (porta 443, como qualquer site). Nenhum acesso de fora entra na rede da fábrica.</p></details>
+                <details><summary>Funciona sem internet?</summary><p>Com o broker dentro da fábrica, os Atta trocam o tráfego entre si pela rede local. As telas do Eciton e o histórico ficam na nuvem. Uma instalação toda dentro da fábrica, sem nuvem, é possível sob projeto.</p></details>
+                <details><summary>Como o software dos veículos é atualizado?</summary><p>Pelo Wi-Fi, a partir do Eciton. O veículo só aceita a atualização parado e sem missão, e confere se a versão nova ligou bem.</p></details>
+                <details><summary>Em que aparelho o Eciton roda?</summary><p>No navegador, sem instalar nada: computador, tablet ou celular. Cada posto usa um tablet comum.</p></details>
+                <details><summary>A Mira manda nos veículos?</summary><p>Não. A Mira responde, explica e, na Mira Pro, sugere ações como pausar a programação de um posto ou mudar a prioridade de um pedido. Cada sugestão vira um botão, e a ação só acontece quando alguém com permissão confirma. Controle manual, parâmetros, emergência, planta e usuários nunca passam pela Mira. Ela usa o Claude, da Anthropic, e não guarda senhas, PINs nem e-mails nas perguntas.</p></details>
+                <details><summary>Preciso desenhar a planta do zero?</summary><p>Não. O Eciton importa o DXF do AutoCAD (o DWG se salva como DXF em um clique) com as camadas e a unidade do arquivo; as camadas de parede viram obstáculo que a rota não atravessa. Para o 3D, as máquinas usam os modelos da biblioteca, ou o GLB do fabricante, do SketchUp ou do Blender.</p></details>
+                <details><summary>Quantos veículos dá para ter na mesma frota?</summary><p>Testamos 5 Atta ao mesmo tempo, com o programa real dos veículos rodando em simulação: sem batidas e sem travamento nos cruzamentos. O limite prático depende da planta. A simulação na sua planta mostra quantos cabem.</p></details>
+            </div></div>
+    </div>
+</section>
+
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Veja a sua frota no Eciton antes de <em>comprar.</em></h2>
+            <p class="lead">Montamos a sua planta a partir do DXF que vocês já têm e rodamos a frota virtual nas suas rotas.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=eciton">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="../agv/eciton-io.html">Eciton I/O: portas e semáforos</a>
+            </div>
+        </div>
+        <p class="equipe">O Eciton foi feito junto com o Atta e fala a língua dele: o mesmo programa roda no veículo de verdade e no virtual. <a href="../agv/atta.html">Conhecer o Atta</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="../assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="../agv/index.html">AGV</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="../index.html#engenharia">Engenharia</a><a href="../sobre.html">Sobre</a><a href="../contato.html">Contato</a><a href="../privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
+    </div>
+</footer>
+
+<script src="../assets/v5.js?v=202612062"></script>
+<script src="../assets/site.js?v=202612062" defer></script>
+<script src="../assets/eciton.js?v=202612062" defer></script>
+<script src="../assets/trafego-baterias.js?v=202612062" defer></script>
+</body>
+</html>

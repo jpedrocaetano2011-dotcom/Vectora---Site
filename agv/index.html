@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGV · E4M</title>
+<meta name="description" content="O AGV da E4M: o veículo Atta, o Eciton que coordena a frota e o estudo que diz quantos você precisa. Leva carrinhos, kits e caixas pela fábrica, no ritmo da produção.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4M · Engineering for Motion">
+<meta property="og:title" content="AGV E4M · Material que anda sozinho">
+<meta property="og:description" content="O AGV da E4M: o veículo Atta, o Eciton que coordena a frota e o estudo que diz quantos você precisa. Leva carrinhos, kits e caixas pela fábrica, no ritmo da produção.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://vectora-sandy.vercel.app/agv">
+<link rel="canonical" href="https://vectora-sandy.vercel.app/agv">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/v5.css?v=202612062">
+</head>
+<body data-pagina="geral" class="sec-agv">
+
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo topo-solto">
+    <div class="topo-in">
+        <a class="marca" href="../index.html" aria-label="E4M, início"><img src="../assets/marca.webp" alt="E4M" width="97" height="32"></a>
+        <nav class="menu" id="menu" aria-label="Páginas">
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="../agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="../agv/atta.html"><b><img class="mp-logo" src="../assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="../agv/eciton.html"><b><img class="mp-logo" src="../assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="../agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="../agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
+            </div>
+            <a href="../index.html#engenharia">Engenharia</a>
+            <a href="../sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="../contato.html">Fale com a E4M</a>
+        </nav>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+</header>
+<div class="prod-barra">
+    <div class="prod-in">
+        <a class="prod-nome" href="../agv/index.html"><b>AGV</b><span>E4M</span></a>
+        <nav class="prod-nav" aria-label="AGV"><a href="../agv/index.html" aria-current="page">Visão geral</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <a class="bt bt-azul prod-cta" href="../contato.html?interesse=atta">Pedir simulação</a>
+    </div>
+</div>
+<main>
+<!-- 1. ABERTURA -->
+<section class="abertura esc">
+    <div class="abertura-cena" aria-hidden="true">
+        <div class="chao"></div>
+        <div class="fita-chao"></div>
+        <img class="abertura-atta" src="../assets/atta-e.webp" alt="" width="900" height="620">
+    </div>
+    <div class="faixa abertura-in">
+        <span class="pg-cap abertura-cap">AGV · veículos autônomos e a supervisão da frota</span>
+        <h1 class="titulo-xl">Material<br>que anda<br><em>sozinho.</em></h1>
+        <div class="abertura-lado">
+            <p class="lead">O AGV da E4M é o veículo <b>Atta</b>, o <b>Eciton</b> que coordena a frota e o <b>estudo</b> que diz quantos você precisa. Juntos, levam carrinhos, kits e caixas pela fábrica, no ritmo da produção.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="#por-dentro">Entrar no Atta</a>
+            </div>
+        </div>
+    </div>
+    <dl class="ficha-rapida faixa">
+        <div><dt>Carga</dt><dd>500 kg no piloto</dd></div>
+        <div><dt>Tamanho</dt><dd>900 × 600 × 280 mm</dd></div>
+        <div><dt>Guia</dt><dd>fita no chão + tags</dd></div>
+        <div><dt>Feito em</dt><dd>São Bernardo do Campo, SP</dd></div>
+    </dl>
+</section>
+
+<!-- 2. MANIFESTO -->
+<section class="manifesto cla">
+    <div class="faixa">
+        <h2 class="titulo-l">AGV bom não precisa de <em>obra.</em></h2>
+        <div class="tres">
+            <div><h3>Fita no chão, não trilho.</h3><p>O Atta segue uma faixa colada no piso. Tags confirmam cada ponto. Nada de furar, concretar ou parar a linha.</p></div>
+            <div><h3>Mudou o layout, muda a fita.</h3><p>A rota nova é desenhada no Eciton e a fita vai junto. O veículo é o mesmo.</p></div>
+            <div><h3>Começa pequeno.</h3><p>Primeiro a sua planta na simulação, depois um Atta numa rota real. A frota vem com os números do piloto na mão.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. POR DENTRO DO ATTA -->
+<section class="por-dentro esc" id="por-dentro" aria-label="Por dentro do Atta">
+    <div class="pd-palco">
+        <canvas class="pd-canvas" id="pdCanvas" aria-hidden="true"></canvas>
+        <div class="pd-rotulos" id="pdRotulos" aria-hidden="true"></div>
+        <div class="pd-ui">
+        <nav class="pd-trilho" id="pdTrilho" aria-label="Partes do Atta"></nav>
+        <article class="pd-texto" id="pdTexto" aria-live="polite">
+            <span class="pd-cap" id="pdCap">Por dentro do Atta</span>
+            <h2 class="titulo-l" id="pdTitulo">Entre no <em>Atta.</em></h2>
+            <p id="pdCorpo">Três escolhas fazem um Atta: como ele se guia, como ele anda e o que ele leva. Role para ver cada uma.</p>
+            <span class="selo" id="pdSelo" hidden></span>
+        </article>
+        </div>
+        <div class="pd-barra" aria-hidden="true"><i id="pdBarra"></i></div>
+        <img class="pd-parado" id="pdParado" src="../assets/atta-e.webp" alt="Atta E, o veículo do piloto" width="900" height="620" hidden>
+    </div>
+    <div class="pd-passos" id="pdPassos"></div>
+</section>
+
+<!-- 4. FAMÍLIA -->
+<section class="familia cla" id="familia">
+    <div class="faixa">
+        <div class="cab">
+            <img class="atta-logo" src="../assets/atta-claro.svg" alt="Atta" width="180" height="69" loading="lazy">
+            <h2 class="titulo-l">Uma base.<br>Quatro <em>módulos.</em></h2>
+            <p class="lead-esc">O nome diz o que ele é: a letra é o módulo de carga. O resto, guia e tração, a gente escolhe pela sua operação.</p>
+        </div>
+        <div class="paineis" id="paineis">
+            <button type="button" class="painel ativo" data-p="E">
+                <span class="painel-letra">E</span>
+                <span class="painel-nome">Elevação</span>
+                <span class="painel-corpo">
+                    <svg viewBox="0 0 220 120" aria-hidden="true"><rect x="40" y="62" width="140" height="34" rx="6" class="p-corpo"/><rect x="36" y="46" width="148" height="10" rx="3" class="p-mesa"/><path d="M60 46V26h100v20" class="p-carga"/><circle cx="75" cy="100" r="9" class="p-roda"/><circle cx="145" cy="100" r="9" class="p-roda"/><path d="M110 40v-20m-8 8 8-8 8 8" class="p-seta"/></svg>
+                    <span>Entra embaixo do carrinho, levanta a mesa e leva. É o do piloto.</span>
+                    <span class="selo ok">Pronto para piloto</span>
+                </span>
+            </button>
+            <button type="button" class="painel" data-p="G">
+                <span class="painel-letra">G</span>
+                <span class="painel-nome">Garra</span>
+                <span class="painel-corpo">
+                    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M166 10H216M166 49H216M166 96H216M216 4V104" class="p-estr"/><rect x="14" y="62" width="120" height="34" rx="6" class="p-corpo"/><path d="M24 62V12M24 22H204M170 22V46M204 22V46" class="p-carga"/><rect x="173.5" y="27" width="27" height="18" rx="2" class="p-caixa"/><path d="M156 40H128m8-8-8 8 8 8" class="p-seta"/><circle cx="38" cy="100" r="9" class="p-roda"/><circle cx="110" cy="100" r="9" class="p-roda"/></svg>
+                    <span>Um braço com gripper busca a caixa na estante e traz para cima do Atta.</span>
+                    <span class="selo">Sob encomenda</span>
+                </span>
+            </button>
+            <button type="button" class="painel" data-p="R">
+                <span class="painel-letra">R</span>
+                <span class="painel-nome">Rolos</span>
+                <span class="painel-corpo">
+                    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M4 63H56M10 63V100M50 63V100" class="p-estr"/><g class="p-rolos"><circle cx="14" cy="55" r="6"/><circle cx="30" cy="55" r="6"/><circle cx="46" cy="55" r="6"/></g><rect x="58" y="62" width="120" height="34" rx="6" class="p-corpo"/><g class="p-rolos"><circle cx="70" cy="55" r="6"/><circle cx="90" cy="55" r="6"/><circle cx="110" cy="55" r="6"/><circle cx="130" cy="55" r="6"/><circle cx="150" cy="55" r="6"/><circle cx="168" cy="55" r="6"/></g><rect x="94" y="22" width="56" height="27" rx="3" class="p-caixa"/><path d="M12 34H44m-8-8 8 8-8 8" class="p-seta"/><circle cx="82" cy="100" r="9" class="p-roda"/><circle cx="152" cy="100" r="9" class="p-roda"/></svg>
+                    <span>Encosta na esteira e a carga passa rolando, sem ninguém no meio.</span>
+                    <span class="selo">Sob encomenda</span>
+                </span>
+            </button>
+            <button type="button" class="painel" data-p="T">
+                <span class="painel-letra">T</span>
+                <span class="painel-nome">Reboque</span>
+                <span class="painel-corpo">
+                    <svg viewBox="0 0 220 120" aria-hidden="true"><rect x="110" y="62" width="96" height="34" rx="6" class="p-corpo"/><path d="M110 74H86" class="p-carga"/><rect x="18" y="52" width="66" height="36" rx="3" class="p-caixa"/><circle cx="30" cy="96" r="7" class="p-roda"/><circle cx="72" cy="96" r="7" class="p-roda"/><circle cx="130" cy="100" r="9" class="p-roda"/><circle cx="186" cy="100" r="9" class="p-roda"/></svg>
+                    <span>Puxa carrinhos em comboio, o milk run da linha.</span>
+                    <span class="selo dev">Em desenvolvimento</span>
+                </span>
+            </button>
+        </div>
+        <a class="link" href="../agv/atta.html">Ver o Atta: medidas, segurança e o cenário da sua operação</a>
+    </div>
+</section>
+
+<!-- 5. ECITON -->
+<section class="eciton esc" id="eciton">
+    <div class="faixa eciton-in">
+        <div class="eciton-texto">
+            <img class="eciton-logo" src="../assets/eciton.svg" alt="Eciton" width="220" height="59" loading="lazy">
+            <h2 class="titulo-l">Uma frota.<br>Um <em>sistema.</em></h2>
+            <p class="lead">O Eciton recebe os pedidos dos postos, escolhe o Atta certo, organiza a fila e coordena o tráfego. A planta vira 3D a partir do seu desenho, e você acompanha ao vivo de qualquer lugar.</p>
+            <ul class="lista-eciton">
+                <li><b>Despacho</b><span>pedido no posto, no botão ou no ritmo do consumo</span></li>
+                <li><b>Tráfego</b><span>cruzamento um por vez, trecho fechado, desvio</span></li>
+                <li><b>Baterias</b><span>recarga de oportunidade e fila do carregador</span></li>
+                <li><b>Mira</b><span>pergunte para a frota, em português</span></li>
+                <li><b><a href="../agv/eciton-io.html">Eciton I/O</a></b><span>portas automáticas, semáforo e alarme de incêndio</span></li>
+            </ul>
+            <a class="bt bt-linha" href="../agv/eciton.html">Conhecer o Eciton</a>
+        </div>
+        <div class="telas-v5" aria-hidden="true">
+            <img src="../assets/telas/planta3d.webp" alt="" class="tela-v5 t1" loading="lazy">
+            <img src="../assets/telas/despacho.webp" alt="" class="tela-v5 t2" loading="lazy">
+            <img src="../assets/telas/frota.webp" alt="" class="tela-v5 t3" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- 6. ESTUDO DE FROTA -->
+<section class="estudo cla" id="estudo">
+    <div class="faixa">
+        <div class="cab">
+            <h2 class="titulo-l">Quantos Atta?<br>Em quanto tempo <em>se paga?</em></h2>
+            <p class="lead-esc">Você responde um questionário pelo link. A simulação roda o seu turno inteiro na sua planta e devolve a frota, os cenários e o payback, com a origem de cada número.</p>
+        </div>
+        <div class="estudo-grade">
+            <ol class="estudo-passos">
+                <li><b>Você responde</b><span>cargas, distâncias, viagens no pico, turnos. Não sabe um número? Marca “não sei”.</span></li>
+                <li><b>A simulação roda o turno</b><span>a planta de estudo sai do questionário e a frota virtual trabalha o turno todo.</span></li>
+                <li><b>O relatório chega pelo link</b><span>quantos Atta, o que muda com 25% a mais de produção, comprar ou mensalidade.</span></li>
+            </ol>
+            <div class="estudo-numero">
+                <span class="mini">Relatório de exemplo · autopeças, 3 turnos</span>
+                <strong><span class="conta" data-ate="22">22</span><small>meses</small></strong>
+                <span>payback provável</span>
+                <a class="bt bt-tinta" href="../agv/estudo.html">Ver como funciona</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. COMO TRABALHAMOS -->
+<section class="como esc" id="como-trabalhamos">
+    <div class="faixa">
+        <h2 class="titulo-l">Primeiro você vê <em>funcionando.</em></h2>
+        <div class="etapas">
+            <div class="etapa"><span class="etapa-n">1</span><h3>Simulação</h3><p>Sem custo de instalação. A sua planta no Eciton, com a frota virtual rodando as suas rotas.</p></div>
+            <div class="etapa"><span class="etapa-n">2</span><h3>Piloto</h3><p>Um Atta numa rota real, no dia a dia da produção. Medimos e ajustamos junto com a sua equipe.</p></div>
+            <div class="etapa"><span class="etapa-n">3</span><h3>Frota</h3><p>Com os números do piloto na mão, a frota cresce rota por rota, sem parar a produção.</p></div>
+        </div>
+    </div>
+</section>
+
+<div class="letreiro" aria-hidden="true"><div class="letreiro-in"><span>Abastecimento de linha</span><span>Milk run</span><span>Kits de montagem</span><span>Almoxarifado</span><span>Expedição</span><span>Armazéns</span><span>Hospitais</span><span>Abastecimento de linha</span><span>Milk run</span><span>Kits de montagem</span><span>Almoxarifado</span><span>Expedição</span><span>Armazéns</span><span>Hospitais</span></div></div>
+
+<!-- 9. EQUIPE + CHAMADA -->
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Vamos ver a frota rodando na <em>sua planta?</em></h2>
+            <p class="lead">Antes de qualquer instalação, montamos a sua planta no Eciton e rodamos a frota virtual. Você vê as rotas, os tempos e quantos veículos fazem sentido.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais.">WhatsApp: (11) 96909-5610</a>
+            </div>
+        </div>
+        <p class="equipe">Quatro engenheiros de Controle e Automação que vieram do chão de fábrica. Veículo, eletrônica, firmware e software feitos pela mesma equipe, em São Bernardo do Campo. <a href="../sobre.html">Conhecer a equipe</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="../assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="../agv/index.html">AGV</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="../index.html#engenharia">Engenharia</a><a href="../sobre.html">Sobre</a><a href="../contato.html">Contato</a><a href="../privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
+    </div>
+</footer>
+
+<script src="../assets/v5.js?v=202612062"></script>
+<script src="../assets/por-dentro.js?v=202612062" defer></script>
+</body>
+</html>

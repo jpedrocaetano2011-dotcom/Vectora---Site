@@ -1034,7 +1034,7 @@
         const q = new URLSearchParams({ interesse: "atta", origem: "cenario", modulo: m.letra, peso: Math.round(peso), dist: Math.round(dist),
             viagens: Math.round(viagens), ponta: ponta, pessoas, turnos, dias, gente, custo: Math.round(custoPessoa),
             ciclo: rebocador ? 0 : Math.round(ciclo), frota: rebocador ? 0 : frota, horas: Math.round(horasMes), libera, retorno: Number.isFinite(pbA) && pbA <= 60 ? Math.round(pbA) + "-" + (pbB <= 60 ? Math.round(pbB) : "60+") : "" });
-        document.getElementById("cfContato").href = "contato.html?" + q;
+        document.getElementById("cfContato").href = (document.documentElement.dataset.raiz || "") + "contato.html?" + q;
     }
     form.addEventListener("input", calcular);
     form.addEventListener("change", calcular);
@@ -1043,42 +1043,4 @@
     }
 })();
 
-/* Menu: página atual marcada, Soluções abre no clique/teclado,
-   menu de celular, e o botão flutuante do WhatsApp some quando a
-   chamada final (que já tem o botão) está na tela. */
-(() => {
-    const pagina = document.body.dataset.pagina;
-    document.querySelectorAll("[data-pag]").forEach(a => {
-        if (a.dataset.pag === pagina) { a.classList.add("atual"); a.setAttribute("aria-current", "page"); }
-    });
-    if (pagina === "atta" || pagina === "eciton") document.querySelector(".menu-abre")?.classList.add("atual");
-
-    const grupo = document.querySelector(".menu-grupo");
-    const abre = document.querySelector(".menu-abre");
-    abre?.addEventListener("click", () => {
-        const aberto = grupo.classList.toggle("aberto");
-        abre.setAttribute("aria-expanded", aberto);
-    });
-    document.addEventListener("click", e => {
-        if (grupo && !grupo.contains(e.target)) { grupo.classList.remove("aberto"); abre.setAttribute("aria-expanded", "false"); }
-    });
-
-    const menu = document.getElementById("menu");
-    const ham = document.getElementById("hamburguer");
-    const fechar = () => { menu.classList.remove("aberto"); ham.setAttribute("aria-expanded", "false"); ham.setAttribute("aria-label", "Abrir menu"); };
-    ham?.addEventListener("click", () => {
-        const aberto = menu.classList.toggle("aberto");
-        ham.setAttribute("aria-expanded", aberto);
-        ham.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-    });
-    menu?.querySelectorAll("a").forEach(a => a.addEventListener("click", fechar));
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape") { fechar(); grupo?.classList.remove("aberto"); abre?.setAttribute("aria-expanded", "false"); }
-    });
-
-    const zap = document.querySelector(".zap-flutuante");
-    const chamada = document.getElementById("chamada");
-    if (zap && chamada && "IntersectionObserver" in window) {
-        new IntersectionObserver(es => es.forEach(e => zap.classList.toggle("some", e.isIntersecting))).observe(chamada);
-    }
-})();
+/* menu: agora no v5.js */

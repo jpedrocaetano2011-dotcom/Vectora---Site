@@ -5,6 +5,7 @@
    - Arrastar gira; zoom só com Ctrl/⌘ + rolagem ou com dois dedos (a rolagem da página continua livre). */
 (function () {
     "use strict";
+    const BASE = document.currentScript ? new URL(".", document.currentScript.src).href : "assets/";
     const raiz = document.querySelector("[data-v3d]");
     if (!raiz) return;
 
@@ -28,7 +29,7 @@
 
     const MODELOS = {
         e: {
-            arquivo: "assets/atta-e.json", poster: "assets/atta-e.webp", alt: "Atta E, piloto de 500 kg, com a mesa de elevação em cima",
+            arquivo: BASE + "atta-e.json", poster: BASE + "atta-e.webp", alt: "Atta E, piloto de 500 kg, com a mesa de elevação em cima",
             alvo: [450, 300, 120], dist: 2150, dir: [0.78, -1, 0.62],
             ficha: [["Situação", "Pronto para piloto"], ["Carga", "500 kg no piloto"], ["Tamanho", "900 × 600 × 280 mm"], ["Guiamento", "Linha óptica (-O)"], ["Recarga", "Automática, no berço"]],
             acoes: [["mesa", "Levantar a mesa", "Baixar a mesa"], ["luz"]],
@@ -40,7 +41,7 @@
             ]
         },
         t: {
-            arquivo: "assets/atta-t.json", poster: "assets/atta-t.webp", alt: "Atta T, rebocador, com um carrinho de milk run engatado",
+            arquivo: BASE + "atta-t.json", poster: BASE + "atta-t.webp", alt: "Atta T, rebocador, com um carrinho de milk run engatado",
             alvo: [-430, 300, 230], dist: 4300, dir: [0.62, -1, 0.6],
             ficha: [["Situação", "Em desenvolvimento"], ["Trabalho", "Puxa carrinhos em comboio"], ["Tamanho", "1.000 × 600 × 365 mm"], ["Engate", "Manual, com sensor do pino"], ["Pista e berço", "Os mesmos do Atta E"]],
             acoes: [["trem", "Soltar o trem", "Engatar o trem"], ["luz"]],

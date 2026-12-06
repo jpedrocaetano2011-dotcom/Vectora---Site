@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atta · AGV E4M</title>
+<meta name="description" content="Atta, o veículo do AGV da E4M: uma base, quatro módulos de carga (elevação, garra, rolos e reboque) e a forma de guiar que o seu chão pede. Veja em 3D, acompanhe uma missão e monte o seu cenário.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4M · Engineering for Motion">
+<meta property="og:title" content="Atta · o veículo do AGV E4M">
+<meta property="og:description" content="Atta, o veículo do AGV da E4M: uma base, quatro módulos de carga (elevação, garra, rolos e reboque) e a forma de guiar que o seu chão pede. Veja em 3D, acompanhe uma missão e monte o seu cenário.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://vectora-sandy.vercel.app/agv/atta">
+<link rel="canonical" href="https://vectora-sandy.vercel.app/agv/atta">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/v5.css?v=202612062">
+<link rel="stylesheet" href="../assets/legado.css?v=202612062">
+</head>
+<body data-pagina="atta" class="sec-agv">
+
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo topo-solto">
+    <div class="topo-in">
+        <a class="marca" href="../index.html" aria-label="E4M, início"><img src="../assets/marca.webp" alt="E4M" width="97" height="32"></a>
+        <nav class="menu" id="menu" aria-label="Páginas">
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="../agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="../agv/atta.html"><b><img class="mp-logo" src="../assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="../agv/eciton.html"><b><img class="mp-logo" src="../assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="../agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="../agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
+            </div>
+            <a href="../index.html#engenharia">Engenharia</a>
+            <a href="../sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="../contato.html">Fale com a E4M</a>
+        </nav>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+</header>
+<div class="prod-barra">
+    <div class="prod-in">
+        <a class="prod-nome" href="../agv/index.html"><b>AGV</b><span>E4M</span></a>
+        <nav class="prod-nav" aria-label="AGV"><a href="../agv/index.html">Visão geral</a><a href="../agv/atta.html" aria-current="page">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <a class="bt bt-azul prod-cta" href="../contato.html?interesse=atta">Pedir simulação</a>
+    </div>
+</div>
+<main>
+<!-- 1. ABERTURA -->
+<section class="pg-hero esc atta-hero">
+    <div class="faixa pg-hero-in">
+        <div>
+            <span class="pg-cap">AGV · o veículo</span>
+            <h1 class="pg-logo"><img src="../assets/atta.svg" alt="Atta" width="420" height="160"></h1>
+            <p class="lead">Leva carrinhos, kits, peças e caixas entre o almoxarifado e a produção, o dia inteiro. Uma base, quatro módulos de carga e a forma de guiar que o seu chão pede.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="#ver-3d">Ver em 3D</a>
+            </div>
+            <p class="porque"><b>Por que Atta?</b> É o nome científico da saúva, a formiga que segue trilhas e carrega várias vezes o próprio peso, sempre em colônia.</p>
+        </div>
+        <figure class="pg-hero-img" style="margin:0"><img src="../assets/atta-e.webp" alt="Atta E, o veículo do piloto, com a mesa de elevação em cima" width="900" height="620"></figure>
+    </div>
+    <dl class="ficha-rapida faixa" style="margin-top:clamp(32px,5vw,64px)">
+        <div><dt>Carga no piloto</dt><dd>500 kg</dd></div>
+        <div><dt>Tamanho</dt><dd>900 × 600 × 280 mm</dd></div>
+        <div><dt>Guia</dt><dd>fita no chão + tags</dd></div>
+        <div><dt>Atta E</dt><dd>pronto para piloto</dd></div>
+    </dl>
+</section>
+
+<!-- 2. O NOME DIZ O QUE ELE É -->
+<section class="bloco cla" id="modelos">
+    <div class="faixa">
+        <div class="nome-atta">
+            <div>
+                <span class="pg-cap">A família Atta</span>
+                <div class="nome-spec" aria-label="Atta E-O"><span>Atta</span><span class="l">E</span><span class="s">-O</span></div>
+                <div class="nome-leg">
+                    <div><b>E · a letra</b><p>O módulo de carga: o que ele faz com o material.</p></div>
+                    <div><b>-O · o final</b><p>Como ele se guia. Atta E-O é elevação com linha óptica.</p></div>
+                </div>
+                <p class="lead-esc" style="margin-top:28px">A tração, diferencial ou mecanum, sai do corredor: espaço para girar, encostar de lado ou andar em diagonal. <a class="link" style="margin:0" href="../agv/index.html#por-dentro">Ver cada opção funcionando</a></p>
+            </div>
+            <div>
+                <table class="tabela-st">
+                    <caption>Módulo de carga</caption>
+                    <tr><th>E</th><td>Elevação<small>entra embaixo do carrinho e levanta</small></td><td><span class="selo ok">Pronto para piloto</span></td></tr>
+                    <tr><th>G</th><td>Garra<small>feita para a sua carga: caixa, KLT ou kit</small></td><td><span class="selo">Sob encomenda</span></td></tr>
+                    <tr><th>R</th><td>Rolos<small>troca carga com esteiras e transportadores</small></td><td><span class="selo">Sob encomenda</span></td></tr>
+                    <tr><th>T</th><td>Reboque<small>puxa carrinhos em comboio</small></td><td><span class="selo dev">Em desenvolvimento</span></td></tr>
+                </table>
+                <table class="tabela-st">
+                    <caption>Guiamento</caption>
+                    <tr><th>-O</th><td>Linha óptica<small>uma fita colada no chão</small></td><td><span class="selo ok">Pronto para piloto</span></td></tr>
+                    <tr><th>-M</th><td>Fita magnética<small>aguenta sujeira e empilhadeira</small></td><td><span class="selo">Sob encomenda</span></td></tr>
+                    <tr><th>-L</th><td>LiDAR<small>navega sem nada no chão (AMR)</small></td><td><span class="selo dev">Em desenvolvimento</span></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. O ATTA EM 3D -->
+<section class="ant esc" id="ver-3d">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">O Atta em 3D</span>
+            <h2 class="titulo-l">Gire. Levante a mesa. <em>Engate o trem.</em></h2>
+            <p class="lead">O Atta E do piloto e o Atta T, o rebocador que estamos desenvolvendo, por fora e com as medidas do projeto. Os números no modelo contam o que cada parte faz.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="v3d" data-v3d>
+                <div class="v3d-abas" role="tablist" aria-label="Escolha o Atta">
+                    <button type="button" role="tab" aria-selected="true" data-m="e">Atta E <span class="st disp">Pronto para piloto</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-m="t">Atta T <span class="st dev">Em desenvolvimento</span></button>
+                </div>
+                <div class="v3d-palco">
+                    <img class="v3d-poster" src="../assets/atta-e.webp" alt="Atta E, piloto de 500 kg, com a mesa de elevação em cima" width="1200" height="750" loading="lazy" decoding="async">
+                    <canvas aria-label="Modelo 3D do Atta: arraste para girar"></canvas>
+                    <div class="v3d-pontos"></div>
+                    <span class="v3d-estado" aria-live="polite"><i></i><span>Em missão</span></span>
+                    <span class="v3d-info" aria-live="polite"></span>
+                    <span class="v3d-dica">Arraste para girar · Ctrl + rolagem para aproximar</span>
+                    <button type="button" class="botao cheio v3d-ver">Ver em 3D</button>
+                    <span class="v3d-carga">Carregando o modelo…</span>
+                </div>
+                <div class="v3d-lado">
+                    <div class="v3d-acoes"></div>
+                    <dl class="v3d-ficha"></dl>
+                    <p class="v3d-nota">Modelo do projeto do piloto. As peças compradas aparecem com o tamanho aproximado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. UMA MISSÃO -->
+<section class="ant esc bloco-2" id="como-funciona">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Como funciona</span>
+            <h2 class="titulo-l">Uma missão, do almoxarifado <em>à montagem.</em></h2>
+            <p class="lead">Escolha o Atta e role a página. O Atta E é o nosso protótipo; G, R e T mostram como vão funcionar.</p>
+        </div>
+        <div class="legado">
+            
+            <div class="missao-tipos" id="missaoTipos" role="group" aria-label="Escolha o Atta da missão">
+                <button type="button" data-missao="E" aria-pressed="true"><b>Atta E</b><span>carrinho</span><i class="st disp">Protótipo</i></button>
+                <button type="button" data-missao="G" aria-pressed="false"><b>Atta G</b><span>kit na garra</span><i class="st prev">Como vai funcionar</i></button>
+                <button type="button" data-missao="R" aria-pressed="false"><b>Atta R</b><span>caixa pela esteira</span><i class="st prev">Como vai funcionar</i></button>
+                <button type="button" data-missao="T" aria-pressed="false"><b>Atta T</b><span>milk-run em comboio</span><i class="st prev">Como vai funcionar</i></button>
+            </div>
+            <div class="missao-grade">
+                <div class="passos" id="passos">
+                    <article class="passo" data-passo="0"><span class="num">01 · Pedido</span><h3>A montagem precisa de um kit.</h3><p>O pedido sai do painel, ou de um botão no próprio posto, e vai para o Atta que está livre no berço. Quem escolhe é o Eciton.</p></article>
+                    <article class="passo" data-passo="1"><span class="num">02 · Saída</span><h3>O Atta sai do berço e segue a linha.</h3><p>A sinalização muda de cor: quem está por perto vê que ele está em missão.</p></article>
+                    <article class="passo" data-passo="2"><span class="num">03 · Coleta</span><h3>No almoxarifado, a garra indexa o kit.</h3><p>Ele confere que chegou ao lugar certo pelo marcador no chão e prende o kit para o transporte.</p></article>
+                    <article class="passo" data-passo="3"><span class="num">04 · Tráfego</span><h3>No cruzamento, ele pede passagem.</h3><p>Outro Atta está cruzando. O Eciton segura este fora do cruzamento e libera logo depois. Sem colisão e sem engarrafamento.</p></article>
+                    <article class="passo" data-passo="4"><span class="num">05 · Entrega</span><h3>Chega ao posto de montagem.</h3><p>Pela rota mais curta, parando na posição exata do posto.</p></article>
+                    <article class="passo" data-passo="5"><span class="num">06 · Kit pronto</span><h3>A garra desindexa o kit no posto.</h3><p>O kit fica pronto para a montagem. O operador confirma o recebimento com um toque.</p></article>
+                    <article class="passo" data-passo="6"><span class="num">07 · Próxima</span><h3>Missão concluída.</h3><p>O Atta segue para a próxima missão da fila ou volta para o berço para carregar.</p></article>
+                </div>
+                <div class="palco" id="palco" role="img" aria-label="Planta 3D com o Atta E levando um carrinho do almoxarifado à montagem">
+                    <div class="camera" id="cameraMissao"></div>
+                    <span class="st disp selo-missao" id="seloMissao">Protótipo · pronto para piloto</span>
+                    <div class="hud" aria-hidden="true">
+                        <div class="hud-topo"><b id="hudMissao">Missão C-118</b><span id="hudRota">Almoxarifado → Montagem 2</span></div>
+                        <ol class="hud-etapas" id="hudEtapas">
+                            <li>Pedido recebido</li><li>Saindo do berço</li><li>Indexando o kit</li><li>Aguardando passagem</li><li>Indo para a montagem</li><li>Desindexando o kit</li><li>Concluída</li>
+                        </ol>
+                        <div class="hud-sinal"><span class="tira" id="hudTira" style="--c:var(--verde)"><i></i><i></i><i></i><i></i><i></i></span><span id="hudSinal">Pronto no berço</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. ONDE TRABALHA -->
+<section class="bloco cla" id="onde">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Onde ele trabalha</span>
+            <h2 class="titulo-l">Rota repetida, o dia <em>inteiro.</em></h2>
+            <p class="lead-esc">AGV quer dizer veículo guiado automaticamente. Ele cumpre rotas definidas, sem motorista, e quem empurrava carrinho volta para o trabalho que agrega valor.</p>
+        </div>
+        <div class="itens">
+            <div><span class="k">kits · peças · produto acabado</span><h3>Indústria</h3><p>Abastecimento de linha e transporte entre processos, no ritmo da produção.</p></div>
+            <div><span class="k">caixas · totes · paletes</span><h3>Armazéns e CDs</h3><p>Do recebimento à expedição, as rotas repetitivas do dia inteiro.</p></div>
+            <div><span class="k">farmácia · cozinha · laboratório</span><h3>Hospitais</h3><p>Remédios, roupa de cama, refeições e amostras pelos corredores de serviço.</p></div>
+        </div>
+        <p class="nota">Também em supermercados, hotéis e aeroportos: o AGV rende mais em áreas de serviço, com rota fixa e pouca circulação de público.</p>
+    </div>
+</section>
+
+<!-- 6. MONTE O SEU CENÁRIO -->
+<section class="ant esc" id="cenario">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Monte o seu cenário</span>
+            <h2 class="titulo-l">Quantos Atta e em quanto tempo <em>volta.</em></h2>
+            <p class="lead">A sua operação em dez perguntas: o modelo, o tamanho da frota, o tempo de gente que o transporte toma hoje e uma estimativa do retorno. O <a href="../agv/estudo.html">estudo de frota</a> na sua planta confirma cada número.</p>
+        </div>
+        <div class="legado">
+            
+            <form class="config" id="config" novalidate>
+                <div class="config-perguntas">
+                    <h3 class="config-larga cf-etapa"><span>1</span>A operação</h3>
+                    <fieldset class="campo escolha config-larga">
+                        <legend>Como a carga sai e chega?</legend>
+                        <label><input type="radio" name="manuseio" value="carrinho" checked><span>Num carrinho com rodas que já existe</span></label>
+                        <label><input type="radio" name="manuseio" value="garra"><span>Caixa ou kit que o Atta pega e solta sozinho</span></label>
+                        <label><input type="radio" name="manuseio" value="esteira"><span>De uma esteira ou transportador</span></label>
+                        <label><input type="radio" name="manuseio" value="comboio"><span>Vários carrinhos de uma vez, numa rota</span></label>
+                    </fieldset>
+                    <label class="campo" for="cfPeso">Peso de cada viagem (kg)<input id="cfPeso" type="number" min="1" step="1" value="40" inputmode="numeric"></label>
+                    <label class="campo" for="cfDist">Distância da coleta até a entrega (m)<input id="cfDist" type="number" min="1" step="1" value="60" inputmode="numeric"></label>
+                    <label class="campo" for="cfViagens">Viagens por hora no pico<input id="cfViagens" type="number" min="1" step="1" value="30" inputmode="numeric"></label>
+                    <label class="campo" for="cfPonta">Minutos parado em cada ponta<input id="cfPonta" type="number" min="0" step="0.5" value="1.5" inputmode="decimal"></label>
+                    <label class="campo" for="cfTurnos">Turnos por dia<input id="cfTurnos" type="number" min="1" max="3" step="1" value="2" inputmode="numeric"></label>
+                    <label class="campo" for="cfDias">Dias trabalhados por mês<input id="cfDias" type="number" min="1" max="31" step="1" value="21" inputmode="numeric"></label>
+                    <fieldset class="campo escolha config-larga">
+                        <legend>O corredor é dividido com pessoas?</legend>
+                        <label><input type="radio" name="pessoas" value="sim" checked><span>Sim, com pessoas e empilhadeiras</span></label>
+                        <label><input type="radio" name="pessoas" value="nao"><span>Não, é um corredor só da frota</span></label>
+                    </fieldset>
+                    <h3 class="config-larga cf-etapa"><span>2</span>O custo de hoje</h3>
+                    <label class="campo" for="cfGente">Pessoas por turno levando material<input id="cfGente" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
+                    <label class="campo" for="cfCusto">Custo de cada pessoa por mês, com encargos (R$)<input id="cfCusto" type="number" min="0" step="10" value="4870" inputmode="numeric"></label>
+                    <p class="nota config-larga">Não sabe o custo? Deixe o valor de referência: o salário médio de admissão do Novo CAGED com 1,9 de encargos e benefícios.</p>
+                </div>
+                <div class="config-resultado" aria-live="polite">
+                    <span class="rot">3 · O resultado · estimativa</span>
+                    <div class="cf-topo"><b class="cf-modelo" id="cfModelo">Atta E-O</b><span class="st disp" id="cfSelo">Pronto para piloto</span></div>
+                    <p class="cf-porque" id="cfPorque"></p>
+                    <div class="cf-numeros" id="cfNumeros">
+                        <div><span>Tempo por viagem</span><b id="cfCiclo">5,9 min</b><small>ida, volta, paradas e cruzamentos</small></div>
+                        <div><span>Atta na frota</span><b id="cfFrota">4</b><small>cada um ocupado até 75% no pico</small></div>
+                        <div><span>O transporte toma hoje</span><b id="cfHoras">--</b><small id="cfHorasSub">horas de gente por mês</small></div>
+                        <div><span>A frota libera</span><b id="cfLibera">--</b><small id="cfLiberaSub">pessoa(s) por turno para produzir</small></div>
+                        <div class="cf-retorno"><span>Retorno estimado</span><b id="cfRetorno">--</b><small id="cfRetornoSub">só com as pessoas liberadas, preço de referência de mercado</small></div>
+                    </div>
+                    <div class="cf-frota" id="cfIcones" aria-hidden="true"></div>
+                    <p class="cf-aviso" id="cfAviso" hidden></p>
+                    <a class="botao cheio" id="cfContato" href="../contato.html?interesse=atta&amp;origem=estudo">Quero o estudo completo</a>
+                </div>
+            </form>
+            <details class="cf-fontes">
+                <summary>De onde vêm os números</summary>
+                <p>A estimativa usa valores típicos de mercado, tirados de fichas técnicas de fabricantes de AGVs e AMRs. Não é a ficha de um Atta: o Atta do piloto é dimensionado para atingir esses valores na sua operação, e o estudo de frota na sua planta dá o número certo.</p>
+                <div class="cf-tabela">
+                    <table class="cf-ref">
+                        <thead><tr><th>Módulo</th><th>Velocidade típica</th><th>Carga típica</th></tr></thead>
+                        <tbody>
+                            <tr><td>E · elevação</td><td>0,8 a 1,5 m/s</td><td>300 a 1.000 kg</td></tr>
+                            <tr><td>G · garra</td><td>0,8 a 1,5 m/s</td><td>50 a 250 kg</td></tr>
+                            <tr><td>R · rolos</td><td>0,8 a 1,2 m/s</td><td>100 a 1.000 kg</td></tr>
+                            <tr><td>T · rebocador</td><td>1 a 2 m/s vazio, menos com comboio</td><td>500 a 3.000 kg rebocados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Na conta da frota: velocidade média de 0,8 m/s em corredor com pessoas e de 1,2 m/s em corredor só da frota, aceleração de 0,4 m/s², mais 15% no trajeto para cruzamentos e curvas, e frota dimensionada para cada Atta ficar ocupado até 75% do tempo no pico.</p>
+                <p>Na conta de hoje: a média do turno é 70% do pico; a pessoa anda a 0,9 m/s com a carga e para nas duas pontas; cada pessoa transporta 75% do turno. A frota assume 80% desse transporte (o resto são exceções). O retorno compara as pessoas liberadas com o investimento (preço de referência de um AGV guiado por linha nacional, de R$ 170 mil a R$ 210 mil conforme o módulo, mais a implantação) e com o custo por mês (assinatura do Eciton e manutenção de ~5% ao ano). Quem faz só esse transporte sai inteiro quando a frota assume o trabalho dele. Não entram os ganhos que dependem de premissa (linha sem parar, menos erro, menos acidente, menos estoque na linha): o estudo completo mede esses também.</p>
+                <p class="cf-links">Fichas consultadas:
+                    <a href="https://www.hartfiel.com/wp-content/uploads/2024/04/MiR250-Specs.pdf" target="_blank" rel="noopener">MiR250</a>,
+                    <a href="https://www.hartfiel.com/wp-content/uploads/2024/04/MiR1350-Specs.pdf" target="_blank" rel="noopener">MiR1350</a>,
+                    <a href="https://qviro.com/product/wellwit-robotics/w500sl-under-ride-lifting-agv/specifications" target="_blank" rel="noopener">Wellwit W500SL</a>,
+                    <a href="https://howtorobot.com/sites/default/files/2021-02/Product%20Specification%20-%20W1000SL.pdf" target="_blank" rel="noopener">Wellwit W1000SL</a>,
+                    <a href="https://www.safelog.de/en/wp-content/uploads/sites/2/2023/08/Safelog_Datasheet_AGV_M4_EN.pdf" target="_blank" rel="noopener">Safelog AGV M4</a>,
+                    <a href="https://global.sharp/business/en/agv/products/xf_series/spec.html" target="_blank" rel="noopener">SHARP XF</a>,
+                    <a href="https://jbtc.com/automated-systems/3-drive-tugger" target="_blank" rel="noopener">JBT 3 drive tugger</a> e
+                    <a href="https://www.directindustry.com/prod/kumatech-bv/product-4597433-2763584.html" target="_blank" rel="noopener">Kumatech Tractor Tom</a>.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- 7. GANHOS -->
+<section class="bloco cla" id="ganhos">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Ganhos</span>
+            <h2 class="titulo-l">Menos gente empurrando carrinho. Mais gente <em>produzindo.</em></h2>
+            <p class="lead-esc">Casos públicos de retorno e os ganhos que não aparecem na folha de pagamento. A conta da sua realidade está em <a href="#cenario">Monte o seu cenário</a>.</p>
+        </div>
+        <div class="numeros">
+            <div class="numero"><small>EUA · caso LEDVANCE</small><strong>2 anos</strong><h3>Retorno do investimento</h3><p>Dois AGVs rebocadores pagaram o projeto. Quatro operadores de empilhadeira foram para outras funções e a manutenção de empilhadeiras caiu cerca de US$ 8 mil por ano.</p><span class="fonte">Fonte: <a href="https://www.mmh.com/article/using_agvs_at_ledvance/features" target="_blank" rel="noopener">Modern Materials Handling</a></span></div>
+            <div class="numero"><small>EUA · exemplos de cálculo</small><strong>13–24</strong><h3>Meses de retorno típico</h3><p>Nos exemplos da MHI, associação de movimentação de materiais dos EUA, um sistema de AGVs se paga nesse prazo, comparado com operadores e empilhadeiras.</p><span class="fonte">Fonte: <a href="https://www.mhi.org/blog/125880/how-to-calculate-the-return-on-investment-of-an-automatic-guided-vehicle-installation" target="_blank" rel="noopener">MHI</a> (exemplos ilustrativos)</span></div>
+        </div>
+        <div class="itens" style="--col:4;margin-top:clamp(48px,6vw,80px)">
+            <div><span class="k">qualidade</span><h3>Menos retrabalho</h3><p>O kit certo chega ao posto certo. O Atta confere o destino pelo marcador no chão e o operador confirma o recebimento.</p></div>
+            <div><span class="k">ritmo</span><h3>Linha sem parar</h3><p>Entregas no ritmo da produção, com fila de missões e horário de turno. A linha não espera alguém ficar livre.</p></div>
+            <div><span class="k">dados</span><h3>Rastreabilidade</h3><p>Cada entrega fica registrada: o que saiu, para onde, quando e quem confirmou.</p></div>
+            <div><span class="k">pessoas</span><h3>Gente no que agrega</h3><p>Quem empurrava carrinho vai para montagem, qualidade ou manutenção, com menos esforço repetitivo.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. SEGURANÇA -->
+<section class="bloco esc" id="seguranca">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Segurança</span>
+            <h2 class="titulo-l">Para antes de <em>encostar.</em></h2>
+            <p class="lead">Seguro para as pessoas, para a carga e para os dados. Quando o Atta assume o transporte repetitivo, as pessoas saem da rota da carga.</p>
+        </div>
+        <div class="itens" style="--col:3">
+            <div><span class="k">sensores</span><h3>Vê e para sozinho</h3><p>Sensores de distância na frente veem pessoa, carrinho ou outro veículo. O Atta para e segue quando o caminho libera.</p></div>
+            <div><span class="k">emergência</span><h3>Botão sempre à mão</h3><p>Botão de emergência no próprio veículo. Para voltar a andar, alguém precisa rearmar no local.</p></div>
+            <div><span class="k">tráfego</span><h3>Um por vez no cruzamento</h3><p>Os Atta combinam a passagem entre si. Sem comunicação, não entram em áreas compartilhadas.</p></div>
+            <div><span class="k">luzes</span><h3>Avisa antes</h3><p>A fita de luz conta para quem está perto o que o Atta vai fazer. Os avisos de segurança seguem a convenção das máquinas e são travados.</p></div>
+            <div><span class="k">dados</span><h3>Conexão criptografada</h3><p>A comunicação entre os Atta, o Eciton e a nuvem é protegida, como num banco online.</p></div>
+            <div><span class="k">velocidade</span><h3>Devagar onde tem gente</h3><p>Zonas marcadas na planta fazem o Atta andar mais devagar perto de postos e faixas de pedestre.</p></div>
+        </div>
+        <div class="seg-numero">
+            <div class="numero" style="border:0;padding:0"><small>Brasil · 2016 a 2025</small><strong>2ª</strong></div>
+            <p class="lead">Alimentador de linha de produção é a segunda ocupação com mais acidentes de trabalho no país no período, com 317,8 mil acidentes registrados. Carga empurrada o dia inteiro e corredor dividido com empilhadeira: é esse trajeto que o Atta tira das pessoas.<span class="nota" style="display:block">Fonte: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/canpat-2/canpat-2025/acidentes-de-trabalho-2016-a-2025.pdf/" target="_blank" rel="noopener">Ministério do Trabalho e Emprego</a>, dados de CAT do INSS e do eSocial. Inclui todas as causas de acidente na função.</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- 9. CHAMADA -->
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Vamos ver o Atta rodando na <em>sua planta?</em></h2>
+            <p class="lead">Montamos a sua planta no Eciton e rodamos a frota virtual antes de qualquer instalação.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="../contato.html?interesse=atta">Pedir uma simulação</a>
+                <a class="bt bt-linha" href="../agv/estudo.html">Como é o estudo de frota</a>
+            </div>
+        </div>
+        <p class="equipe">O próximo passo do Atta é o piloto: um Atta E numa rota real, na sua fábrica. <a href="../contato.html?interesse=atta">Conversar sobre o piloto</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="../assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="../agv/index.html">AGV</a><a href="../agv/atta.html">Atta</a><a href="../agv/eciton.html">Eciton</a><a href="../agv/eciton-io.html">Eciton I/O</a><a href="../agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="../index.html#engenharia">Engenharia</a><a href="../sobre.html">Sobre</a><a href="../contato.html">Contato</a><a href="../privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
+    </div>
+</footer>
+
+<script src="../assets/v5.js?v=202612062"></script>
+<script src="../assets/site.js?v=202612062" defer></script>
+<script src="../assets/atta-3d.js?v=202612062" defer></script>
+</body>
+</html>

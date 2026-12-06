@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/atta", "destination": "/agv/atta", "permanent": true },
+    { "source": "/eciton", "destination": "/agv/eciton", "permanent": true },
+    { "source": "/eciton-io", "destination": "/agv/eciton-io", "permanent": true },
+    { "source": "/estudo", "destination": "/agv/estudo", "permanent": true }
+  ]
 }

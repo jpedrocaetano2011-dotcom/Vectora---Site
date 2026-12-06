@@ -1,346 +1,176 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-raiz="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>E4M · Engineering for Motion</title>
-<meta name="description" content="E4M, Engineering for Motion: veículos autônomos Atta e a supervisão de frota Eciton para levar material pela fábrica sozinho, com segurança. São Bernardo do Campo, SP.">
+<meta name="description" content="E4M, Engineering for Motion: produtos e engenharia para movimentar material na indústria. Conheça o AGV da E4M: o veículo Atta, a supervisão Eciton e o estudo de frota. São Bernardo do Campo, SP.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E4M · Engineering for Motion">
-<meta property="og:title" content="E4M · Engineering for Motion">
-<meta property="og:description" content="E4M, Engineering for Motion: veículos autônomos Atta e a supervisão de frota Eciton para levar material pela fábrica sozinho, com segurança. São Bernardo do Campo, SP.">
+<meta property="og:title" content="E4M · Engenharia para o que se move">
+<meta property="og:description" content="E4M, Engineering for Motion: produtos e engenharia para movimentar material na indústria. Conheça o AGV da E4M: o veículo Atta, a supervisão Eciton e o estudo de frota. São Bernardo do Campo, SP.">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://vectora-sandy.vercel.app/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://vectora-sandy.vercel.app/">
 <link rel="canonical" href="https://vectora-sandy.vercel.app/">
-<meta name="theme-color" content="#05070B">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/estilo.css?v=202611112100">
-<link rel="stylesheet" href="assets/polish-site.css">
-<link rel="stylesheet" href="assets/atta-3d.css?v=202611151900">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/v5.css?v=202612062">
 </head>
-<body data-pagina="index">
+<body data-pagina="inicio" class="sec-e4m">
 
-<header class="topo faixa">
-    <div class="caixa">
-        <a class="marca" href="index.html" aria-label="E4M, início"><img src="assets/marca.webp" alt="E4M" width="121" height="40"></a>
+<div class="fita-pagina" aria-hidden="true"><i class="fita-atta"></i></div>
+
+<header class="topo">
+    <div class="topo-in">
+        <a class="marca" href="index.html" aria-label="E4M, início"><img src="assets/marca.webp" alt="E4M" width="97" height="32"></a>
         <nav class="menu" id="menu" aria-label="Páginas">
-            <div class="menu-grupo">
-                <button type="button" class="menu-abre" aria-expanded="false" aria-controls="subSolucoes">Soluções<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                <div class="submenu" id="subSolucoes">
-                    <a href="atta.html" data-pag="atta"><b>Atta</b><span>Veículos autônomos · AGV</span></a>
-                    <a href="eciton.html" data-pag="eciton"><b>Eciton</b><span>Supervisão de frota</span></a>
-                    <a href="estudo.html" data-pag="estudo"><b>Estudo de frota</b><span>Quantos Atta a operação precisa</span></a>
-                    <a href="eciton-io.html" data-pag="eciton-io"><b>Eciton I/O</b><span>Portas, semáforos e alarme</span></a>
-                    <a href="index.html#sob-medida"><b>Projetos sob medida</b><span>Engenharia para o seu fluxo</span></a>
-                </div>
+            <div class="menu-prod">
+                <button type="button" class="menu-abre" id="menuProd" aria-expanded="false" aria-controls="mpPainel">Produtos</button>
+                <div class="mp-painel" id="mpPainel"><div class="mp-item"><a class="mp-nome" href="agv/index.html"><b>AGV</b><span>Veículos autônomos e a supervisão da frota</span></a><div class="mp-sub"><a href="agv/atta.html"><b><img class="mp-logo" src="assets/atta.svg" alt="Atta" width="52" height="20"></b><span>o veículo</span></a><a href="agv/eciton.html"><b><img class="mp-logo" src="assets/eciton.svg" alt="Eciton" width="74" height="20"></b><span>a supervisão</span></a><a href="agv/eciton-io.html"><b>Eciton I/O</b><span>portas e semáforos</span></a><a href="agv/estudo.html"><b>Estudo de frota</b><span>quantos e quando se paga</span></a></div></div></div>
             </div>
-            <a href="index.html#como-trabalhamos">Como trabalhamos</a>
-            <a href="sobre.html" data-pag="sobre">Sobre</a>
-            <a href="contato.html" data-pag="contato">Contato</a>
-            <a class="botao cheio menu-cta" href="contato.html">Pedir uma simulação</a>
+            <a href="index.html#engenharia">Engenharia</a>
+            <a href="sobre.html">Sobre</a>
+            <a class="bt bt-azul menu-cta" href="contato.html">Fale com a E4M</a>
         </nav>
-        <a class="botao cheio topo-cta" href="contato.html">Pedir uma simulação</a>
-        <button type="button" class="hamburguer" id="hamburguer" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+        <button type="button" class="hamb" id="hamb" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
     </div>
 </header>
 
-<main id="inicio">
-    <section class="hero faixa">
-        <div class="caixa">
-            <div class="hero-texto">
-                <span class="olho">Engineering for Motion</span>
-                <h1>Engenharia que coloca a sua fábrica <span class="prata">em movimento</span>.</h1>
-                <p class="texto">A E4M projeta veículos autônomos e o software que coordena a frota. Juntos, eles levam material pela fábrica sozinhos, com segurança, no ritmo da produção.</p>
-                <div class="acoes">
-                    <a class="botao cheio" href="contato.html">Pedir uma simulação</a>
-                    <a class="botao" href="#solucoes">Ver as soluções</a>
-                </div>
+<main>
+<!-- 1. ABERTURA: a planta vista de cima, com a rota azul e dois veículos andando -->
+<section class="e4m-hero esc">
+    <svg class="e4m-planta" viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+            <pattern id="grade" width="60" height="60" patternUnits="userSpaceOnUse"><path class="grade" d="M60 0H0V60" fill="none"/></pattern>
+            <path id="rotaE4M" d="M980 700H1250Q1300 700 1300 650V250Q1300 200 1250 200H980Q930 200 930 250V650Q930 700 980 700Z"/>
+        </defs>
+        <rect width="1440" height="860" fill="url(#grade)"/>
+        <path class="rota-2" d="M930 450H1300"/>
+        <use href="#rotaE4M" class="rota"/>
+        <g class="tag"><rect x="1094" y="694" width="12" height="12"/><rect x="1294" y="444" width="12" height="12"/><rect x="1034" y="194" width="12" height="12"/><rect x="1174" y="194" width="12" height="12"/><rect x="924" y="574" width="12" height="12"/></g>
+        <g class="posto"><rect x="988" y="118" width="104" height="52"/><text x="1002" y="150">LINHA 1</text></g>
+        <g class="posto"><rect x="1128" y="118" width="104" height="52"/><text x="1142" y="150">LINHA 2</text></g>
+        <g class="posto"><rect x="1322" y="420" width="100" height="60"/><text x="1336" y="456">ALMOX.</text></g>
+        <g class="posto"><rect x="1036" y="730" width="128" height="52"/><text x="1048" y="762">EXPEDIÇÃO</text></g>
+        <g class="posto"><rect x="808" y="552" width="98" height="52"/><text x="822" y="584">BERÇO</text></g>
+        <g class="veic"><rect x="-22" y="-15" width="44" height="30" rx="4"/><rect class="luz" x="14" y="-11" width="4" height="22"/>
+            <animateMotion dur="22s" repeatCount="indefinite" rotate="auto"><mpath href="#rotaE4M"/></animateMotion></g>
+        <g class="veic"><rect x="-22" y="-15" width="44" height="30" rx="4"/><rect class="luz" x="14" y="-11" width="4" height="22"/>
+            <animateMotion dur="22s" begin="-11s" repeatCount="indefinite" rotate="auto"><mpath href="#rotaE4M"/></animateMotion></g>
+    </svg>
+    <div class="faixa e4m-hero-in">
+        <span class="pg-cap">E4M · Engineering for Motion</span>
+        <h1 class="titulo-xl">Engenharia para o que <em>se move.</em></h1>
+        <div class="e4m-hero-pe">
+            <p class="lead">Fazemos produtos para movimentar material dentro da indústria: o veículo, o software que coordena e a engenharia por trás dos dois. Cada um vem com o estudo que mostra se ele se paga na sua operação.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="#produtos">Ver os produtos</a>
+                <a class="bt bt-linha" href="contato.html">Fale com a E4M</a>
             </div>
-            <div class="vitrine" id="vitrine" role="img" aria-label="Veículo Atta girando sobre a fita no chão">
-                <div class="camera" id="cameraVitrine"></div>
-                <span class="status-vitrine" id="statusVitrine" aria-live="off"><i></i><span>Em missão</span></span>
-                <span class="legenda-vitrine">Atta E-O · protótipo funcional</span>
-            </div>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="solucoes">
-        <div class="caixa">
-            <div class="cabeca">
-                <span class="olho">Soluções</span>
-                <h2>Um veículo, um sistema e a engenharia por trás deles.</h2>
-                <p class="texto">Os dois produtos foram projetados juntos, pela mesma equipe: o veículo sabe o que o sistema espera dele, e o sistema conhece cada detalhe do veículo.</p>
-            </div>
-            <div class="solucoes3">
-                <a class="sol" href="atta.html">
-                    <div class="sol-arte" aria-hidden="true">
-                        <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">
-                            <defs><pattern id="gA" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(99,174,255,.07)"/></pattern>
-                            <filter id="brilhoA" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-                                                        <path id="rotaA" d="M40 140 H170 V60 H260" fill="none" stroke="#1E7BFF" stroke-width="4" stroke-linejoin="round"/>
-                            <path d="M40 140 H170 V60 H260" fill="none" stroke="#1E7BFF" stroke-width="10" opacity=".35" filter="url(#brilhoA)"/>
-                            <rect x="164" y="134" width="12" height="12" rx="2" fill="#fff" opacity=".9"/>
-                            <g>
-                                <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;0.4333;0.4333;0.7;0.7;1;1" keyTimes="0;0.3;0.38;0.6;0.68;0.95;1" calcMode="linear"><mpath href="#rotaA"/></animateMotion>
-                                <rect x="-22" y="-17" width="44" height="34" rx="6" fill="#0B0F15" stroke="#2A3646"/>
-                                <rect x="-22" y="-17" width="44" height="34" rx="6" fill="none" stroke="#2BD46A" stroke-width="2" opacity=".9"><animate attributeName="opacity" values=".9;.3;.9" dur="1s" repeatCount="indefinite"/></rect>
-                                <rect x="-11" y="-9" width="22" height="18" rx="2" fill="#FF8A3D"/>
-                                <rect x="19" y="-10" width="3" height="20" rx="1.5" fill="#2CE0FF"/>
-                            </g>
-                            <text x="40" y="168" font-family="JetBrains Mono, monospace" font-size="9" fill="#8E9BAE">anda de lado · gira no lugar</text>
-                        </svg>
-                    </div>
-                    <div class="sol-corpo">
-                        <div class="sol-nome"><h3>Atta</h3><span>veículos autônomos · AGV (AMR em desenvolvimento)</span></div>
-                        <p>Leva carrinhos, kits, peças e caixas pela fábrica seguindo uma linha no chão. Anda para os lados e gira no lugar, então manobra em corredor estreito.</p>
-                        <div class="chips"><i>Atta E-O</i><i>Atta G</i><i>Atta R</i><i>Atta T</i><i>versões -M e -L</i></div>
-                        <span class="ir">Conhecer o Atta</span>
-                    </div>
-                </a>
-                <a class="sol" href="eciton.html">
-                    <div class="sol-arte" aria-hidden="true">
-                        <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet">
-                            <defs><pattern id="gE" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(99,174,255,.07)"/></pattern></defs>
-                                                        <path id="rotaEh" d="M20 110 H280" fill="none" stroke="#1E7BFF" stroke-width="3" opacity=".85"/>
-                            <path id="rotaEv" d="M150 10 V180" fill="none" stroke="#1E7BFF" stroke-width="3" opacity=".85"/>
-                            <rect x="128" y="88" width="44" height="44" rx="6" fill="rgba(30,123,255,.12)" stroke="#63AEFF" stroke-dasharray="4 3">
-                                <animate attributeName="stroke" values="#63AEFF;#63AEFF;#FF8A3D;#FF8A3D;#63AEFF;#63AEFF" keyTimes="0;0.2;0.24;0.58;0.62;1" dur="6s" repeatCount="indefinite"/>
-                            </rect>
-                            <circle r="7" fill="#63AEFF"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rotaEh"/></animateMotion></circle>
-                            <circle r="7" fill="#A57BFF">
-                                <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0.42;0.42;1" keyTimes="0;0.22;0.6;1" calcMode="linear"><mpath href="#rotaEv"/></animateMotion>
-                                <animate attributeName="fill" values="#A57BFF;#A57BFF;#FF8A3D;#FF8A3D;#A57BFF;#A57BFF" keyTimes="0;0.2;0.24;0.58;0.62;1" dur="6s" repeatCount="indefinite"/>
-                            </circle>
-                            <g font-family="JetBrains Mono, monospace" font-size="9">
-                                <rect x="196" y="14" width="92" height="62" rx="6" fill="rgba(10,15,23,.85)" stroke="#1B2533"/>
-                                <text x="204" y="29" fill="#E9EEF5" font-weight="600">FILA</text>
-                                <text x="204" y="44" fill="#63AEFF">K-204 → M2</text>
-                                <text x="204" y="57" fill="#8E9BAE">K-205 → M1</text>
-                                <text x="204" y="70" fill="#8E9BAE">K-206 → M3</text>
-                            </g>
-                            <text x="160" y="178" font-family="JetBrains Mono, monospace" font-size="9" fill="#8E9BAE">um por vez no cruzamento</text>
-                        </svg>
-                    </div>
-                    <div class="sol-corpo">
-                        <div class="sol-nome"><h3>Eciton</h3><span>supervisão de frota</span></div>
-                        <p>Recebe os pedidos dos postos (ou pede sozinho, no ritmo do consumo), escolhe o veículo certo, organiza a fila e coordena o tráfego. A planta vira 3D a partir do AutoCAD. Ao vivo, de qualquer lugar.</p>
-                        <div class="chips"><i>despacho</i><i>programação</i><i>planta 3D</i><i>indicadores</i><i>simulação</i></div>
-                        <span class="ir">Conhecer o Eciton</span>
-                    </div>
-                </a>
-                <a class="sol" href="#sob-medida">
-                    <div class="sol-arte" aria-hidden="true">
-                        <svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet" class="arte-projeto">
-                            <defs><pattern id="gP" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="rgba(99,174,255,.06)"/></pattern></defs>
-                                                        <g fill="none" stroke="#63AEFF" stroke-width="1.6">
-                                <rect class="traco" x="30" y="40" width="110" height="70" rx="6" style="--l:360"/>
-                                <circle class="traco" cx="58" cy="122" r="14" style="--l:90"/>
-                                <circle class="traco" cx="112" cy="122" r="14" style="--l:90"/>
-                                <path class="traco" d="M30 28 H140 M30 23 V33 M140 23 V33" style="--l:140" opacity=".7"/>
-                            </g>
-                            <text x="72" y="22" font-family="JetBrains Mono, monospace" font-size="9" fill="#8E9BAE">420 mm</text>
-                            <g>
-                                <path d="M170 150 H280 M170 150 V40" stroke="#2A3646" stroke-width="1.5" fill="none"/>
-                                <path class="traco" d="M170 140 C 195 138, 210 120, 225 95 S 255 55, 280 50" fill="none" stroke="#2BD46A" stroke-width="2.2" style="--l:170"/>
-                                <path d="M170 92 H280" stroke="#FF8A3D" stroke-width="1.2" stroke-dasharray="4 3"/>
-                                <text x="174" y="86" font-family="JetBrains Mono, monospace" font-size="8" fill="#FF8A3D">limite do motor</text>
-                                <text x="174" y="168" font-family="JetBrains Mono, monospace" font-size="9" fill="#8E9BAE">torque × carga</text>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="sol-corpo">
-                        <div class="sol-nome"><h3>Projetos sob medida</h3></div>
-                        <p>Estudo de capacidade, modelagem e projeto de automação para o seu fluxo. Do cálculo à máquina rodando, com a mesma equipe que fez o Atta e o Eciton.</p>
-                        <div class="chips"><i>capacidade</i><i>modelagem</i><i>elétrica</i><i>mecânica</i><i>programação</i></div>
-                        <span class="ir">Ver como funciona</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="tambem" style="padding-top:0">
-        <div class="caixa">
-            <div class="tambem">
-                <a class="tambem-card" href="estudo.html">
-                    <svg viewBox="0 0 160 90" aria-hidden="true"><path d="M10 80 H150" stroke="#1B2533"/><path d="M10 24 H150" stroke="#2BD46A" stroke-dasharray="4 3" opacity=".8"/>
-                        <g fill="#1E7BFF"><rect x="16" y="68" width="16" height="12" rx="2"/><rect x="40" y="50" width="16" height="30" rx="2"/><rect x="64" y="38" width="16" height="42" rx="2"/><rect x="88" y="34" width="16" height="46" rx="2"/><rect x="112" y="28" width="16" height="52" rx="2"/></g><rect x="136" y="22" width="16" height="58" rx="2" fill="#2BD46A"/></svg>
-                    <div><span class="olho">Estudo de frota</span><h3>Quantos Atta, e onde o projeto se paga?</h3><p>Você responde um questionário pelo link; a simulação do turno inteiro na sua planta diz a frota certa, os cenários que mais valem, a fase 1 que volta primeiro e o payback, com a origem de cada número.</p><span class="ir">Conhecer o estudo</span></div>
-                </a>
-                <a class="tambem-card" href="eciton-io.html">
-                    <svg viewBox="0 0 160 90" aria-hidden="true"><rect x="40" y="8" width="80" height="76" rx="3" fill="none" stroke="#2A3646" stroke-width="2"/>
-                        <rect x="44" y="12" width="36" height="72" fill="rgba(99,174,255,.18)" stroke="#63AEFF"><animate attributeName="x" values="44;26;26;44" keyTimes="0;.3;.7;1" dur="4s" repeatCount="indefinite"/></rect>
-                        <rect x="80" y="12" width="36" height="72" fill="rgba(99,174,255,.18)" stroke="#63AEFF"><animate attributeName="x" values="80;98;98;80" keyTimes="0;.3;.7;1" dur="4s" repeatCount="indefinite"/></rect>
-                        <rect x="128" y="36" width="20" height="26" rx="3" fill="#0F1621" stroke="#63AEFF"/><circle cx="138" cy="44" r="3" fill="#2BD46A"><animate attributeName="fill" values="#FF4D5E;#2BD46A;#2BD46A;#FF4D5E" keyTimes="0;.3;.7;1" dur="4s" repeatCount="indefinite"/></circle></svg>
-                    <div><span class="olho">Eciton I/O</span><h3>A porta abre para o Atta.</h3><p>Portas automáticas que você já tem, semáforo do cruzamento com empilhadeira e alarme de incêndio. Elevadores em projeto, para hospitais e hotéis.</p><span class="ir">Conhecer o Eciton I/O</span></div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="atta-3d" style="padding-top:0">
-        <div class="caixa">
-            <a class="v3d-chamada" href="atta.html#ver-3d">
-                <div class="fotos">
-                    <img src="assets/atta-e.webp" alt="Atta E, o veículo de elevação do piloto" width="1200" height="750" loading="lazy" decoding="async">
-                    <img src="assets/atta-t.webp" alt="Atta T, o rebocador, com um carrinho engatado" width="1200" height="750" loading="lazy" decoding="async">
-                </div>
-                <div class="corpo">
-                    <span class="olho">O Atta em 3D</span>
-                    <h3>Veja o Atta por todos os lados.</h3>
-                    <p>Gire o Atta E do piloto, levante a mesa, troque as luzes e engate um trem no Atta T, o rebocador em desenvolvimento.</p>
-                    <span class="ir">Ver em 3D</span>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="mira-chamada" style="padding-top:0">
-        <div class="caixa">
-            <a class="mira-chamada" href="eciton.html#mira">
-                <div>
-                    <span class="olho">Mira · a assistente do Eciton</span>
-                    <h3>Pergunte para a frota. Em português.</h3>
-                    <p>A Mira vê a mesma tela que você e responde curto e direto: o que atrasou, por que o Atta parou, como fazer qualquer coisa no Eciton. Na Mira Pro, ela nota sozinha o que vai atrasar a linha e propõe a ação; quem confirma é você.</p>
-                    <span class="ir">Conhecer a Mira</span>
-                </div>
-                <div class="mira-chamada-chat" aria-hidden="true">
-                    <div class="md-msg eu">Por que o G1 parou?</div>
-                    <div class="md-msg ela">Obstáculo no corredor sul desde 10:42, a 3ª vez hoje no mesmo ponto. O kit da Submontagem 3 vai atrasar.<span class="md-acao">Mudar a prioridade do pedido 214: alta</span></div>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="como-trabalhamos" style="background:var(--fundo-2);border-block:1px solid var(--linha)">
-        <div class="caixa">
-            <div class="cabeca">
-                <span class="olho">Como trabalhamos</span>
-                <h2>Primeiro você vê funcionando. Depois decide.</h2>
-                <p class="texto">Comprar o primeiro veículo autônomo é uma decisão grande. Por isso começamos pequeno e com números da sua própria operação.</p>
-            </div>
-            <div class="etapas">
-                <div class="etapa destaque">
-                    <span class="bola">1</span>
-                    <span class="quando">sem custo de instalação</span>
-                    <h3>Simulação</h3>
-                    <p>Você conta o que transporta hoje e nos mostra o layout. Montamos a sua planta no Eciton e rodamos a frota virtual: rotas, tempos e quantos veículos fazem sentido.</p>
-                </div>
-                <div class="etapa">
-                    <span class="bola">2</span>
-                    <span class="quando">uma rota real</span>
-                    <h3>Piloto</h3>
-                    <p>Um ou dois Atta numa rota da sua fábrica, no dia a dia da produção. Medimos e ajustamos junto com a sua equipe.</p>
-                </div>
-                <div class="etapa">
-                    <span class="bola">3</span>
-                    <span class="quando">no seu ritmo</span>
-                    <h3>Frota</h3>
-                    <p>Com os números do piloto na mão, a frota cresce rota por rota, sem parar a produção.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="sob-medida">
-        <div class="caixa agv-intro">
-            <div>
-                <span class="olho">Projetos sob medida</span>
-                <h2 style="margin-top:14px">Engenharia para o seu fluxo, do cálculo à máquina rodando.</h2>
-                <p class="texto" style="margin-top:16px">Nem todo problema de movimentação se resolve com um veículo pronto. Quando o seu caso pede outra solução, aplicamos o mesmo método que usamos no Atta: entender o fluxo, calcular, projetar e testar.</p>
-                <a class="botao" href="contato.html?interesse=projeto" style="margin-top:26px">Conversar sobre um projeto</a>
-            </div>
-            <div class="fatos">
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 27h22M9 27V18M15 27V12M21 27V15M27 27V7" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linecap="round"/></svg>
-                    <div><b>Estudo de capacidade e de fluxo</b><span>Quanto material circula, em que horário e com quantos recursos.</span></div>
-                </div>
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 26C10 25 13 19 16 14s7-8 13-8" fill="none" stroke="#2BD46A" stroke-width="2" stroke-linecap="round"/><path d="M5 6v20h24" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linecap="round"/></svg>
-                    <div><b>Modelagem e dimensionamento</b><span>Modelo matemático, torque, velocidade e controle antes de comprar a primeira peça.</span></div>
-                </div>
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="9" width="22" height="16" rx="3" fill="none" stroke="#63AEFF" stroke-width="2"/><path d="M11 9V6M23 9V6M11 25v3M23 25v3M14 17h6" stroke="#63AEFF" stroke-width="2" stroke-linecap="round"/></svg>
-                    <div><b>Projeto mecânico e elétrico</b><span>Modelagem 3D, esquemas elétricos e a escolha dos componentes.</span></div>
-                </div>
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M12 10l-6 7 6 7M22 10l6 7-6 7M19 7l-4 20" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <div><b>Programação e testes</b><span>Firmware, software e o teste em bancada e em campo.</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="secao faixa" id="quem-somos" style="padding-top:24px">
-        <div class="caixa equipe-teaser">
-            <div>
-                <span class="olho">Quem somos</span>
-                <h2 style="margin-top:14px">Engenheiros que vieram do chão de fábrica.</h2>
-                <p class="texto">Somos quatro engenheiros de Controle e Automação. A E4M começou como trabalho de conclusão de curso e ganhou forma no dia a dia das fábricas onde trabalhamos, em engenharia, qualidade e manutenção. Foi lá que vimos quanto tempo bom se perde empurrando carrinho.</p>
-                <a class="botao" href="sobre.html">Conhecer a equipe</a>
-            </div>
-            <div class="fatos">
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="#63AEFF" stroke-width="2"/><circle cx="23" cy="12" r="4.5" fill="none" stroke="#63AEFF" stroke-width="2"/><path d="M4 27c1-5 4-8 8-8s7 3 8 8M17 21c1.5-1.3 3.5-2 6-2 4 0 7 3 8 8" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linecap="round"/></svg>
-                    <div><b>4 engenheiros de Controle e Automação</b><span>Todos colocam a mão em tudo: cálculo, projeto e programação.</span></div>
-                </div>
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l11 6v14l-11 6-11-6V10z" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linejoin="round"/><path d="M6 10l11 6 11-6M17 16v14" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linejoin="round"/></svg>
-                    <div><b>Feito em casa, de ponta a ponta</b><span>Mecânica, eletrônica, firmware e software pela mesma equipe.</span></div>
-                </div>
-                <div class="fato">
-                    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 30s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15z" fill="none" stroke="#63AEFF" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="15" r="3.2" fill="none" stroke="#63AEFF" stroke-width="2"/></svg>
-                    <div><b>São Bernardo do Campo, SP</b><span>No ABC paulista, perto das fábricas que atendemos.</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-</main>
-
-<section class="chamada faixa" id="chamada">
-    <div class="caixa">
-        <div>
-            <span class="olho">Próximo passo</span>
-            <h2>Vamos ver a frota rodando na sua planta?</h2>
-            <p class="texto">Antes de qualquer instalação, montamos a sua planta no Eciton e rodamos a frota virtual. Você vê as rotas, os tempos e quantos veículos fazem sentido para a sua operação.</p>
-        </div>
-        <div class="chamada-acoes">
-            <a class="botao cheio" href="contato.html">Pedir uma simulação</a>
-            <a class="botao zap" href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.6 4.1 4.5 4.6l1.1-1.1 1.9.9c-.3 1.3-1.4 1.9-2.4 1.7-2.8-.6-5.2-3-5.8-5.8-.2-1 .4-2.1 1.7-2.4l.9 1.9z" fill="currentColor"/></svg>Falar com o João Pedro no WhatsApp</a>
-            <small>Respondemos em até 1 dia útil.</small>
         </div>
     </div>
 </section>
 
-<footer class="rodape faixa">
-    <div class="caixa">
-        <img src="assets/placa.webp" alt="E4M · Engineering for Motion" width="180" height="78" loading="lazy">
-        <nav class="rodape-links" aria-label="Rodapé">
-            <a href="atta.html">Atta</a>
-            <a href="eciton.html">Eciton</a>
-            <a href="estudo.html">Estudo de frota</a>
-            <a href="eciton-io.html">Eciton I/O</a>
-            <a href="index.html#sob-medida">Projetos sob medida</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="contato.html">Contato</a>
-            <a href="privacidade.html" class="leve">Privacidade</a>
-        </nav>
-        <span class="rodape-fim">São Bernardo do Campo · SP<br>Tecnologia e automação para intralogística · © 2026</span>
+<!-- 2. PRODUTOS: um cartão por produto; o próximo produto entra como mais um cartão -->
+<section class="produtos cla" id="produtos">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Produtos e serviços</span>
+            <h2 class="titulo-l">O que a E4M <em>faz.</em></h2>
+            <p class="lead-esc">Cada produto nasce de um problema que vimos no chão de fábrica e chega com o software e a simulação que mostram o resultado antes da compra.</p>
+        </div>
+        <div class="prod-lista">
+            <article class="prod-card">
+                <div class="pc-topo"><span class="pc-n">Produto 01</span><span class="selo ok">Pronto para piloto</span></div>
+                <div>
+                    <h3 class="pc-nome"><a href="agv/index.html">AGV</a></h3>
+                    <p class="pc-resumo">Veículos autônomos que levam carrinhos, kits e caixas pela fábrica, e o sistema que coordena a frota inteira. Fita no chão, sem obra.</p>
+                </div>
+                <img class="pc-img" src="assets/atta-e.webp" alt="Atta E, o veículo do AGV da E4M" width="900" height="620" loading="lazy">
+                <ul class="pc-partes">
+                    <li><a href="agv/atta.html">Atta</a><span>o veículo</span></li>
+                    <li><a href="agv/eciton.html">Eciton</a><span>a supervisão da frota</span></li>
+                    <li><a href="agv/eciton-io.html">Eciton I/O</a><span>portas, semáforo e alarme</span></li>
+                    <li><a href="agv/estudo.html">Estudo de frota</a><span>quantos e quando se paga</span></li>
+                </ul>
+                <span class="bt bt-azul pc-ir">Conhecer o AGV</span>
+            </article>
+            <article class="serv-card">
+                <span class="pc-n">Serviço</span>
+                <h3>Engenharia sob medida</h3>
+                <p>Nem todo problema de movimentação se resolve com um produto pronto. O mesmo método do AGV, aplicado ao seu caso: entender o fluxo, calcular, projetar e testar.</p>
+                <a class="bt bt-tinta" href="#engenharia">Como funciona</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 3. COMO A E4M TRABALHA -->
+<section class="manifesto esc">
+    <div class="faixa">
+        <h2 class="titulo-l">Primeiro você vê <em>funcionando.</em></h2>
+        <div class="tres tres-esc">
+            <div><h3>Mostrar o que já funciona.</h3><p>Dizemos com clareza o que está pronto, o que fazemos sob encomenda e o que ainda está em desenvolvimento.</p></div>
+            <div><h3>Começar pequeno.</h3><p>Simulação, depois um piloto, depois a escala. Cada passo com números da sua operação, não promessas.</p></div>
+            <div><h3>Perto de quem usa.</h3><p>Estamos em São Bernardo do Campo, no ABC paulista. Dá para ver o equipamento de perto e conversar com quem projetou.</p></div>
+        </div>
+    </div>
+</section>
+
+<div class="letreiro" aria-hidden="true"><div class="letreiro-in"><span>Abastecimento de linha</span><span>Milk run</span><span>Kits de montagem</span><span>Almoxarifado</span><span>Expedição</span><span>Armazéns</span><span>Hospitais</span><span>Abastecimento de linha</span><span>Milk run</span><span>Kits de montagem</span><span>Almoxarifado</span><span>Expedição</span><span>Armazéns</span><span>Hospitais</span></div></div>
+
+<!-- 4. ENGENHARIA -->
+<section class="engenharia cla" id="engenharia">
+    <div class="faixa eng-in">
+        <div>
+            <span class="pg-cap">Serviço</span>
+            <h2 class="titulo-l">Engenharia para o seu <em>fluxo.</em></h2>
+            <p class="lead-esc">Quando o problema pede outra solução, usamos o mesmo caminho que levou ao AGV: entender o fluxo, calcular, projetar e testar antes de instalar.</p>
+            <a class="bt bt-tinta" href="contato.html?interesse=projeto">Conversar sobre um projeto</a>
+        </div>
+        <ul class="eng-lista">
+            <li><b>Capacidade e fluxo</b><span>quanto material circula, em que horário e com quantos recursos</span></li>
+            <li><b>Modelagem e dimensionamento</b><span>modelo matemático, torque, velocidade e controle antes de comprar a primeira peça</span></li>
+            <li><b>Projeto mecânico e elétrico</b><span>modelo 3D, esquemas e a escolha dos componentes</span></li>
+            <li><b>Programação e testes</b><span>firmware, software e o teste em bancada e em campo</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 5. EQUIPE + CHAMADA -->
+<section class="final esc">
+    <div class="faixa final-in">
+        <div>
+            <h2 class="titulo-l">Tem material andando de um lado para o <em>outro?</em></h2>
+            <p class="lead">Conte o que vocês transportam hoje, entre quais áreas e quantas vezes por turno. A gente responde em até 1 dia útil.</p>
+            <div class="acoes">
+                <a class="bt bt-azul" href="contato.html">Fale com a E4M</a>
+                <a class="bt bt-linha" href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp: (11) 96909-5610</a>
+            </div>
+        </div>
+        <p class="equipe">Quatro engenheiros de Controle e Automação que vieram do chão de fábrica. Veículo, eletrônica, firmware e software feitos pela mesma equipe, em São Bernardo do Campo. <a href="sobre.html">Conhecer a equipe</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="faixa rodape-in">
+        <div class="rodape-marca">
+            <img src="assets/marca.webp" alt="E4M" width="97" height="32" loading="lazy">
+            <span>Engineering for Motion</span>
+        </div>
+        <nav aria-label="Produtos"><b>Produtos</b><a href="agv/index.html">AGV</a><a href="agv/atta.html">Atta</a><a href="agv/eciton.html">Eciton</a><a href="agv/eciton-io.html">Eciton I/O</a><a href="agv/estudo.html">Estudo de frota</a></nav>
+        <nav aria-label="Empresa"><b>Empresa</b><a href="index.html#engenharia">Engenharia</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a></nav>
+        <div class="rodape-contato"><b>Fale com a gente</b><a href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener">WhatsApp (11) 96909-5610</a><span>São Bernardo do Campo, SP</span></div>
+        <p class="rodape-fim">© 2026 E4M · Engineering for Motion</p>
     </div>
 </footer>
 
-<a class="zap-flutuante" href="https://wa.me/5511969095610?text=Ol%C3%A1%2C%20Jo%C3%A3o%20Pedro%21%20Vi%20o%20site%20da%20E4M%20e%20quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20da%20movimenta%C3%A7%C3%A3o%20de%20materiais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.6 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.6 4.1 4.5 4.6l1.1-1.1 1.9.9c-.3 1.3-1.4 1.9-2.4 1.7-2.8-.6-5.2-3-5.8-5.8-.2-1 .4-2.1 1.7-2.4l.9 1.9z" fill="currentColor"/></svg><span>WhatsApp</span></a>
-
-<script src="assets/site.js?v=202611112100" defer></script>
-
-<script src="assets/polish-site.js" defer></script>
+<script src="assets/v5.js?v=202612062"></script>
 </body>
 </html>
