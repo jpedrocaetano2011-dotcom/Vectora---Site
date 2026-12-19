@@ -19,8 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/v5.css?v=202612152">
-<link rel="stylesheet" href="../assets/legado.css?v=202612152">
+<link rel="stylesheet" href="../assets/v5.css?v=202612181">
+<link rel="stylesheet" href="../assets/legado.css?v=202612181">
+<link rel="stylesheet" href="../assets/giro.css?v=202612181">
 </head>
 <body data-pagina="atta" class="sec-agv">
 
@@ -99,6 +100,10 @@
                     <tr><th>-M</th><td>Fita magnética<small>aguenta sujeira e empilhadeira</small></td><td><span class="selo">Sob encomenda</span></td></tr>
                     <tr><th>-L</th><td>LiDAR<small>navega sem nada no chão (AMR)</small></td><td><span class="selo dev">Em desenvolvimento</span></td></tr>
                 </table>
+                <table class="tabela-st">
+                    <caption>Opcional</caption>
+                    <tr><th>Giro</th><td>Mesa giratória<small>o Atta gira por baixo e o carrinho não · <a class="link" style="margin:0" href="#giro">ver por quê</a></small></td><td><span class="selo dev">Em desenvolvimento</span></td></tr>
+                </table>
             </div>
         </div>
     </div>
@@ -117,6 +122,7 @@
             <div class="v3d" data-v3d>
                 <div class="v3d-abas" role="tablist" aria-label="Escolha o Atta">
                     <button type="button" role="tab" aria-selected="true" data-m="e">Atta E <span class="st disp">Pronto para piloto</span></button>
+                    <button type="button" role="tab" aria-selected="false" data-m="g">Atta E + Giro <span class="st dev">Opcional</span></button>
                     <button type="button" role="tab" aria-selected="false" data-m="t">Atta T <span class="st dev">Em desenvolvimento</span></button>
                 </div>
                 <div class="v3d-palco">
@@ -135,6 +141,43 @@
                     <p class="v3d-nota">Modelo do projeto do piloto. As peças compradas aparecem com o tamanho aproximado.</p>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3b. OPCIONAL GIRO -->
+<section class="bloco esc giro-sec" id="giro">
+    <div class="faixa">
+        <div class="cab-s">
+            <span class="pg-cap">Opcional · Giro</span>
+            <h2 class="titulo-l">O Atta gira. O carrinho <em>não.</em></h2>
+            <p class="lead">Numa curva em L, o carrinho que gira junto com o Atta varre um círculo maior que o corredor. Com o Giro, a mesa gira ao contrário do Atta, na mesma velocidade: só o Atta vira, e o carrinho chega ao posto <b>sempre de frente para o mesmo lado</b>.</p>
+        </div>
+        <div class="giro-anim" data-giro>
+            <div class="giro-paineis">
+                <figure class="giro-p" data-modo="sem" data-rotulo="Sem Giro: o carrinho gira junto com o Atta e bate nas paredes da curva">
+                    <figcaption><b>Sem Giro</b><span>o carrinho gira junto</span></figcaption>
+                    <div class="giro-vista"></div>
+                    <p class="giro-res"><b>Varre Ø 1,28 m num corredor de 1,2 m.</b> O canto do carrinho alcança a parede no meio da curva.</p>
+                </figure>
+                <figure class="giro-p" data-modo="com" data-rotulo="Com Giro: a mesa gira ao contrário e só o Atta vira na curva">
+                    <figcaption><b>Com Giro</b><span>a mesa gira ao contrário do Atta</span></figcaption>
+                    <div class="giro-vista"></div>
+                    <p class="giro-res"><b>Só o Atta varre: Ø 1,08 m.</b> O carrinho atravessa a curva parado e segue com a frente (em amarelo) virada para o mesmo lado.</p>
+                </figure>
+            </div>
+            <div class="giro-ctl">
+                <button type="button" class="giro-play" aria-pressed="false">Ver o giro</button>
+                <input class="giro-tempo" type="range" min="0" max="1000" value="0" aria-label="Momento da curva">
+                <ol class="giro-passos"><li>chega pelo corredor A</li><li>gira 90° no lugar</li><li>segue pelo corredor B</li></ol>
+            </div>
+        </div>
+        <p class="nota">Exemplo: Atta E de 0,9 × 0,6 m, carrinho de 1,0 × 0,8 m, corredores de 1,2 m. Com o Giro, o carrinho sai atravessado no corredor B: ele precisa caber de lado (aqui, 1,0 m em 1,2 m). O estudo de frota confere isso na sua planta.</p>
+        <div class="itens" style="--col:4">
+            <div><span class="k">preparado</span><h3>Entra depois</h3><p>O Atta E do piloto sai com a furação, o chicote e as entradas do Giro reservados. Quando a operação pedir, a mesa fixa sai e o módulo entra no lugar.</p></div>
+            <div><span class="k">mecânica</span><h3>Coroa e sem-fim</h3><p>Um rolamento de giro com coroa, tocado por um sem-fim. O sem-fim trava sozinho: parada, a mesa não volta com o peso da carga.</p></div>
+            <div><span class="k">posição</span><h3>Sabe onde está</h3><p>Encoder no motor para o movimento e três sensores indutivos para as posições: 0° e 90° para cada lado.</p></div>
+            <div><span class="k">carga</span><h3>Pinos no carrinho</h3><p>Dois pinos no disco encaixam no carrinho. Na partida, na frenagem e no giro, a carga não escorrega.</p></div>
         </div>
     </div>
 </section>
@@ -353,8 +396,9 @@
     </div>
 </footer>
 
-<script src="../assets/v5.js?v=202612152"></script>
-<script src="../assets/site.js?v=202612152" defer></script>
-<script src="../assets/atta-3d.js?v=202612152" defer></script>
+<script src="../assets/v5.js?v=202612181"></script>
+<script src="../assets/site.js?v=202612181" defer></script>
+<script src="../assets/atta-3d.js?v=202612181" defer></script>
+<script src="../assets/giro.js?v=202612181" defer></script>
 </body>
 </html>

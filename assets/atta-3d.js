@@ -9,7 +9,7 @@
     const raiz = document.querySelector("[data-v3d]");
     if (!raiz) return;
 
-    const VER = "202611151900";
+    const VER = "202612180900";
     const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
     const ORBIT_URL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js";
     const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,6 +38,18 @@
                 [[450, -8, 236], [0, -1, 0], "A faixa de luz em volta diz a quem está perto o que o Atta vai fazer."],
                 [[330, -32, 150], [0, -1, 0], "Botão de emergência dos dois lados, na altura da mão. Nada de botão no tampo."],
                 [[620, 300, 282], [0, 0, 1], "A mesa ocupa o tampo inteiro: o Atta entra embaixo do carrinho e levanta."]
+            ]
+        },
+        g: {
+            arquivo: BASE + "atta-e-giro.json", poster: BASE + "atta-e-giro.webp", alt: "Atta E com o opcional Giro: a mesa tem um disco que gira com a carga em cima",
+            alvo: [450, 300, 130], dist: 2150, dir: [0.78, -1, 0.72], mesaPontos: [0, 1, 3],
+            ficha: [["Situação", "Opcional · em desenvolvimento"], ["Base", "Atta E, 500 kg no piloto"], ["Giro", "360°, com a carga erguida"], ["Posição", "Encoder + 3 sensores indutivos"], ["Vão do carrinho", "a partir de 310 mm"]],
+            acoes: [["mesa", "Levantar a mesa", "Baixar a mesa"], ["giro", "Girar a mesa 90°", "Voltar a mesa a 0°"], ["luz"]],
+            pontos: [
+                [[450, 300, 292], [0, 0, 1], "Só o disco de Ø 560 mm toca o carrinho. Ele sobe com o macaco e gira 360° com a carga em cima."],
+                [[650, 300, 300], [0, 0, 1], "Dois pinos encaixam no carrinho: na partida, na frenagem e no giro, a carga não escorrega."],
+                [[450, -8, 250], [0, -1, 0], "Motor, sem-fim e os 3 sensores ficam na placa do macaco, que sobe mas não gira: nenhum cabo torce."],
+                [[170, 300, 278], [0, 0, 1], "Opcional: o Atta E sai preparado. O giro entra depois, na mesma furação da mesa."]
             ]
         },
         t: {
@@ -175,7 +187,7 @@
             const r = await fetch(MODELOS[m].arquivo + "?v=" + VER);
             if (!r.ok) throw new Error("modelo");
             const d = await r.json();
-            const g = new T.Group(), partes = { mesa: [], luz: [], logo: [], trem: [], pino: [] };
+            const g = new T.Group(), partes = { mesa: [], luz: [], logo: [], trem: [], pino: [], giro: [] }, c0 = d.centro || [0, 0];
             d.pecas.forEach(p => {
                 const [pos, idx] = decodificar(p);
                 const geo = new T.BufferGeometry();
@@ -186,17 +198,19 @@
                 geo.computeVertexNormals();
                 const luzP = p.papel === "luz", logo = p.papel === "logo";
                 const mat = new T.MeshStandardMaterial({
-                    color: new T.Color(p.cor).convertSRGBToLinear(), roughness: p.id === "170" || p.id === "330" ? .38 : .62, metalness: p.id === "170" || p.id === "330" ? .45 : .12,
+                    color: new T.Color(p.cor).convertSRGBToLinear(), roughness: p.id === "170" || p.id === "330" || p.id === "335" ? .38 : .62, metalness: p.id === "170" || p.id === "330" || p.id === "335" ? .45 : .12,
                     emissive: new T.Color(luzP ? 0x2BD46A : logo ? 0xFFFFFF : 0x000000).convertSRGBToLinear(), emissiveIntensity: luzP ? .8 : logo ? .9 : 0,
                     transparent: luzP, opacity: luzP ? .92 : 1
                 });
+                if (p.papel === "giro") geo.translate(-c0[0], -c0[1], 0);
                 const mesh = new T.Mesh(geo, mat);
+                if (p.papel === "giro") mesh.position.set(c0[0], c0[1], 0);
                 g.add(mesh);
                 if (partes[p.papel]) partes[p.papel].push(mesh);
             });
             const sombra = new T.Mesh(new T.PlaneGeometry(d.comp * 1.35, d.larg * 1.5), new T.MeshBasicMaterial({ map: obj.sombraTex, transparent: true, depthWrite: false }));
             sombra.position.set(d.comp / 2, d.larg / 2, 0.5); g.add(sombra);
-            dados[m] = { g, partes, d, mesa: 0, mesaAlvo: 0, trem: 1, tremAlvo: 1 };
+            dados[m] = { g, partes, d, mesa: 0, mesaAlvo: 0, trem: 1, tremAlvo: 1, giro: 0, giroAlvo: 0 };
         }
         if (grupo) cena.remove(grupo);
         grupo = dados[m].g; cena.add(grupo);
@@ -222,8 +236,9 @@
         const D = dados[atual]; if (!D) return;
         const id = b.dataset.acao, def = MODELOS[atual].acoes.find(a => a[0] === id);
         if (id === "mesa") { D.mesaAlvo = D.mesaAlvo ? 0 : 1; b.textContent = D.mesaAlvo ? def[2] : def[1]; }
+        if (id === "giro") { D.giroAlvo = D.giroAlvo ? 0 : 1; b.textContent = D.giroAlvo ? def[2] : def[1]; }
         if (id === "trem") { D.tremAlvo = D.tremAlvo ? 0 : 1; b.textContent = D.tremAlvo ? def[1] : def[2]; }
-        if (reduzir) { D.mesa = D.mesaAlvo; D.trem = D.tremAlvo; posicionar(); }
+        if (reduzir) { D.mesa = D.mesaAlvo; D.trem = D.tremAlvo; D.giro = D.giroAlvo; posicionar(); }
     }
 
     function aplicarLuz() {
@@ -240,12 +255,14 @@
         const D = dados[atual]; if (!D) return;
         const curso = D.d.curso || 0;
         D.partes.mesa.forEach(m => (m.position.z = curso * D.mesa));
-        D.partes.luz.forEach(m => (m.position.z = atual === "e" ? curso * D.mesa : 0));
+        D.partes.luz.forEach(m => (m.position.z = atual !== "t" ? curso * D.mesa : 0));
+        D.partes.giro.forEach(m => { m.position.z = curso * D.mesa; m.rotation.z = D.giro * Math.PI / 2; });
         // trem: o carrinho chega por trás (0 = solto, 1 = engatado) e o pino desce no fim
         const u = Math.min(1, D.trem / .8), pin = Math.max(0, (D.trem - .8) / .2);
         D.partes.trem.forEach(m => (m.position.x = -520 * (1 - u)));
         D.partes.pino.forEach(m => (m.position.z = 110 * (1 - pin)));
-        info.textContent = atual === "e" ? `Altura ${Math.round((D.d.alto || 280) + curso * D.mesa)} mm` : D.trem > .999 ? "Trem engatado" : D.trem < .001 ? "Trem solto" : "Engatando…";
+        info.textContent = atual === "g" ? `Altura ${Math.round(292 + curso * D.mesa)} mm · mesa a ${Math.round(D.giro * 90)}°`
+            : atual === "e" ? `Altura ${Math.round((D.d.alto || 280) + curso * D.mesa)} mm` : D.trem > .999 ? "Trem engatado" : D.trem < .001 ? "Trem solto" : "Engatando…";
     }
 
     const ir = (a, b, v) => (Math.abs(b - a) < v ? b : a + Math.sign(b - a) * v);
@@ -258,6 +275,7 @@
         if (D) {
             D.mesa = ir(D.mesa, D.mesaAlvo, dt / 1.2);
             D.trem = ir(D.trem, D.tremAlvo, dt / 1.8);
+            D.giro = ir(D.giro, D.giroAlvo, dt / 2.4);
             posicionar();
             const [, efeito] = LUZES[luz], s = t / 1000;
             const k = efeito === "corre" ? .75 + .25 * Math.sin(s * 9)
@@ -277,10 +295,13 @@
     function pontosNaTela() {
         if (!vTmp.p) { vTmp.p = new T.Vector3(); vTmp.n = new T.Vector3(); vTmp.c = new T.Vector3(); }
         const M = MODELOS[atual], D = dados[atual];
+        if (!D) return;
         const w = palco.clientWidth, h = palco.clientHeight;
         pontosEl.querySelectorAll(".v3d-ponto").forEach((el, i) => {
-            const [p, n] = M.pontos[i];
-            vTmp.p.set(p[0], p[1], p[2] + (atual === "e" && i === 3 ? (D.d.curso || 0) * D.mesa : 0));
+            let [p, n] = M.pontos[i];
+            const sobe = (atual === "e" && i === 3) || (M.mesaPontos && M.mesaPontos.includes(i));
+            if (atual === "g" && i === 1) { const a = D.giro * Math.PI / 2; p = [450 + 200 * Math.cos(a), 300 + 200 * Math.sin(a), p[2]]; }
+            vTmp.p.set(p[0], p[1], p[2] + (sobe ? (D.d.curso || 0) * D.mesa : 0));
             vTmp.n.set(n[0], n[1], n[2]).normalize();
             vTmp.c.copy(cam.position).sub(vTmp.p).normalize();
             const de_frente = vTmp.c.dot(vTmp.n) > .12;
